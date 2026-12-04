@@ -1,21 +1,124 @@
 {
-"bollards":{"cap":"Security bollards: a physical, preventive control that stops vehicles.","files":["Capitol_Bollards_(24226809106).jpg"],"q":"security bollards"},
-"cctv":{"cap":"CCTV cameras: physical controls that detect (record) and deter.","files":["Dome_CCTV_cameras.JPG","IFacility_CCTV_Cameras.jpg","Closed-circuit_television_(CCTV)_cameras.jpg"],"q":"CCTV cameras building"},
-"fidokey":{"cap":"A hardware security key (FIDO2/U2F): something you have, and phishing-resistant.","files":["YubiKey.jpg","Yubikey4.jpg","U2F.USB-Token.jpg"],"q":"YubiKey security key"},
-"tpm":{"cap":"A Trusted Platform Module on a motherboard: it stores keys and measures the boot process.","files":["TPM_Asus.jpg"],"q":"Trusted Platform Module"},
-"hsm":{"cap":"A hardware security module card: tamper-resistant key storage for servers and CAs.","files":["NCipher_nShield_F3_Hardware_Security_Module.jpg","NCipher_SCSI_Hardware_Security_Module.jpg"],"q":"hardware security module"},
-"scada":{"cap":"An industrial control room: SCADA systems monitor and control physical processes.","files":["Control_room_of_the_Metropolitan_Area_Outer_Underground_Discharge_Channel_-_2008_(cropped).jpg","Control_room_pt_tupper.jpg"],"q":"SCADA control room"},
-"plc":{"cap":"A programmable logic controller (PLC): the computer that runs machines in ICS environments.","files":["S71500.JPG"],"q":"programmable logic controller"},
-"tape":{"cap":"An LTO backup tape: removable media that can be stored offline (air-gapped).","files":["LTO2-cart-purple.jpg","Magnetic-tape_data_storage.jpg"],"q":"LTO tape cartridge"},
-"writeblocker":{"cap":"A forensic write blocker: lets investigators read a drive without changing it.","files":["Tableau_Forensic_USB_3.0_Bridge_-_Hard_Drive_Write_Blocker_(31866290746).jpg","Portable_forensic_tableau.JPG"],"q":"forensic write blocker"},
-"smartcard":{"cap":"Smart cards: the chip securely stores certificates and keys (something you have).","files":["ImgSmartCards.JPG"],"q":"smart card chip"},
-"mantrap":{"cap":"A full-height turnstile: stops tailgating by letting one person through at a time.","files":["Turnstile_gate_at_Navy_Operational_Support_Center_Tallahassee.jpg"],"q":"security turnstile full height"},
-"badge":{"cap":"A badge reader on a secured lab door: electronic physical access control.","files":["Electronic_access_control_(BSL3_Lab)_using_magnetic_swipe_card.jpg"],"q":"access control card reader door"},
-"ap":{"cap":"An enterprise wireless access point: protect it with WPA3-Enterprise and 802.1X.","files":["Cisco_Aironet_1131AG_-_Close.jpg"],"q":"wireless access point"},
-"ups":{"cap":"An uninterruptible power supply (UPS): battery power that bridges outages.","files":[],"q":"uninterruptible power supply rack"},
-"generator":{"cap":"A standby diesel generator: long-running backup power for a data center.","files":[],"q":"diesel generator data center"},
-"firewall":{"cap":"A network firewall appliance: it filters traffic between network zones.","files":[],"q":"firewall appliance network"},
-"switch":{"cap":"A network switch: VLANs and port security segment traffic here.","files":[],"q":"network switch rack ethernet"},
-"iot":{"cap":"A smart home device: IoT gear often ships with weak default settings.","files":[],"q":"smart thermostat"},
-"fingerprint":{"cap":"A fingerprint reader: biometrics are something you are.","files":[],"q":"fingerprint reader"}
+ "bollards": {
+  "cap": "Security bollards: a physical, preventive control that stops vehicles.",
+  "files": [
+   "Capitol_Bollards_(24226809106).jpg"
+  ],
+  "q": "security bollards"
+ },
+ "cctv": {
+  "cap": "CCTV cameras: physical controls that detect (record) and deter.",
+  "files": [
+   "Dome_CCTV_cameras.JPG",
+   "IFacility_CCTV_Cameras.jpg",
+   "Closed-circuit_television_(CCTV)_cameras.jpg"
+  ],
+  "q": "CCTV cameras building"
+ },
+ "fidokey": {
+  "cap": "A hardware security key (FIDO2/U2F): something you have, and phishing-resistant.",
+  "files": [
+   "YubiKey.jpg",
+   "Yubikey4.jpg",
+   "U2F.USB-Token.jpg"
+  ],
+  "q": "YubiKey security key"
+ },
+ "tpm": {
+  "cap": "A Trusted Platform Module on a motherboard: it stores keys and measures the boot process.",
+  "files": [
+   "TPM_Asus.jpg"
+  ],
+  "q": "Trusted Platform Module"
+ },
+ "hsm": {
+  "cap": "A hardware security module card: tamper-resistant key storage for servers and CAs.",
+  "files": [
+   "NCipher_nShield_F3_Hardware_Security_Module.jpg",
+   "NCipher_SCSI_Hardware_Security_Module.jpg"
+  ],
+  "q": "hardware security module"
+ },
+ "scada": {
+  "cap": "An industrial control room: SCADA systems monitor and control physical processes.",
+  "files": [
+   "Control_room_of_the_Metropolitan_Area_Outer_Underground_Discharge_Channel_-_2008_(cropped).jpg",
+   "Control_room_pt_tupper.jpg"
+  ],
+  "q": "SCADA control room"
+ },
+ "plc": {
+  "cap": "A programmable logic controller (PLC): the computer that runs machines in ICS environments.",
+  "files": [
+   "S71500.JPG"
+  ],
+  "q": "programmable logic controller"
+ },
+ "tape": {
+  "cap": "An LTO backup tape: removable media that can be stored offline (air-gapped).",
+  "files": [
+   "LTO2-cart-purple.jpg",
+   "Magnetic-tape_data_storage.jpg"
+  ],
+  "q": "LTO tape cartridge"
+ },
+ "writeblocker": {
+  "cap": "A forensic write blocker: lets investigators read a drive without changing it.",
+  "files": [
+   "Tableau_Forensic_USB_3.0_Bridge_-_Hard_Drive_Write_Blocker_(31866290746).jpg",
+   "Portable_forensic_tableau.JPG"
+  ],
+  "q": "forensic write blocker"
+ },
+ "smartcard": {
+  "cap": "Smart cards: the chip securely stores certificates and keys (something you have).",
+  "files": [
+   "ImgSmartCards.JPG"
+  ],
+  "q": "smart card chip"
+ },
+ "mantrap": {
+  "cap": "A full-height turnstile: stops tailgating by letting one person through at a time.",
+  "files": [
+   "Turnstile_gate_at_Navy_Operational_Support_Center_Tallahassee.jpg"
+  ],
+  "q": "security turnstile full height"
+ },
+ "ap": {
+  "cap": "An enterprise wireless access point: protect it with WPA3-Enterprise and 802.1X.",
+  "files": [
+   "Cisco_Aironet_1131AG_-_Close.jpg"
+  ],
+  "q": "wireless access point"
+ },
+ "ups": {
+  "cap": "An uninterruptible power supply (UPS): battery power that bridges outages.",
+  "files": [],
+  "q": "uninterruptible power supply rack"
+ },
+ "generator": {
+  "cap": "A standby diesel generator: long-running backup power for a data center.",
+  "files": [],
+  "q": "diesel generator data center"
+ },
+ "firewall": {
+  "cap": "A network firewall appliance: it filters traffic between network zones.",
+  "files": [],
+  "q": "firewall appliance network"
+ },
+ "switch": {
+  "cap": "A network switch: VLANs and port security segment traffic here.",
+  "files": [],
+  "q": "network switch rack ethernet"
+ },
+ "iot": {
+  "cap": "A smart home device: IoT gear often ships with weak default settings.",
+  "files": [],
+  "q": "smart thermostat"
+ },
+ "fingerprint": {
+  "cap": "A fingerprint reader: biometrics are something you are.",
+  "files": [],
+  "q": "fingerprint reader"
+ }
 }
