@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security+ Trainer</title>
+<meta name="theme-color" content="#141517"><meta name="description" content="CompTIA Security+ SY0-701 study app: spaced review, practice questions, flashcards, acronym drills and a timed mock exam.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Sec+ Trainer">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exact study instrument
+   IDEA: a test-bench gauge reading your exam readiness on the 100-900 scale
+   PICTURE: long horizontal score scale with pass line at 750 and an orange pointer
+   COLOUR+TYPE: aluminium, black, orange pointer; Geist 500 + Geist
+   LAYOUT: gauge on top, domain meters, then the working study panel */
+:root{--bg:#e9eaec;--ink:#111;--mute:#5d6168;--card:#fff;--line:#cfd2d6;--acc:#ff4f00;--acct:#b93800;--ok:#0f7a3d;--bad:#c42121;--soft:#f3f4f5}
+@supports not (color:light-dark(#000,#fff)){@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141517;--ink:#eceef0;--mute:#9aa0a8;--card:#1d1f22;--line:#2e3135;--acct:#ff7a3d;--ok:#4cd286;--bad:#ff6b6b;--soft:#25282c}}:root[data-theme=dark]{--bg:#141517;--ink:#eceef0;--mute:#9aa0a8;--card:#1d1f22;--line:#2e3135;--acct:#ff7a3d;--ok:#4cd286;--bad:#ff6b6b;--soft:#25282c}}
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--acct:light-dark(#b93800,#ff7a3d);--soft:light-dark(#f3f4f5,#25282c);--ink:light-dark(#111,#eceef0);--mute:light-dark(#5d6168,#9aa0a8);--card:light-dark(#fff,#1d1f22);--line:light-dark(#cfd2d6,#2e3135);--acc:#ff4f00;--ok:light-dark(#0f7a3d,#4cd286);--bad:light-dark(#c42121,#ff6b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:500;line-height:1.05;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:8px 16px}
+button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}.opt:disabled{opacity:1}.opt:disabled:not(.ok):not(.no){opacity:.6}
+select{font:16px Geist,system-ui,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px}
+.band{padding:clamp(20px,4vw,48px) max(5vw,16px)}.wrap{max-width:1000px;margin:0 auto}
+.mute{color:var(--mute)}.small{font-size:13px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(32px,5vw,48px)}
+.read{font-size:clamp(40px,8vw,72px);font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.scale{position:relative;height:64px;margin:36px 0 6px;border-bottom:2px solid var(--ink)}
+.tick{position:absolute;bottom:0;width:1px;background:var(--ink);height:12px}
+.tick.maj{height:22px}
+.tl{position:absolute;top:100%;transform:translateX(-50%);font-size:13px;color:var(--mute);margin-top:6px;font-variant-numeric:tabular-nums}
+.pass{position:absolute;top:0;bottom:0;width:2px;background:var(--ok)}
+.pass span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--ok);white-space:nowrap;font-weight:600}
+.ptr{position:absolute;bottom:-2px;width:4px;height:58px;background:var(--acc);transform:translateX(-50%);transition:left .6s cubic-bezier(.3,1.4,.5,1);border-radius:2px}
+.ptr::after{content:"";position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);border:7px solid transparent;border-bottom-color:var(--acc);border-top:0}
+.doms{display:grid;gap:8px}
+.dom{display:grid;grid-template-columns:minmax(0,1fr) 120px 52px;gap:12px;align-items:center;font-size:15px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:600px){.dom{grid-template-columns:minmax(0,1fr) 70px 44px;font-size:14px}}
+</style>
+<header class="band"><div class="wrap">
+  <div class="top"><div><h1>Security+ Trainer</h1><div class="mute">CompTIA SY0-701 · practice, flashcards and a timed mock exam</div></div>
+  <div style="text-align:right"><div class="read" id="score">100</div><div class="mute small">first-try score, not a pass predictor</div></div></div>
+  <div class="scale" id="scale" aria-hidden="true"></div>
+  <p class="mute small" id="readout" style="margin-top:34px"></p>
+  <details id="ddet" open style="margin-top:28px"><summary>Domain breakdown <span class="mute small">(right on latest try)</span></summary><div class="doms" id="doms" style="margin-top:8px"></div></details>
+</div></header>
+
+<style>
+.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none}
+summary{cursor:pointer;padding:10px 0;font-weight:500}
+.tabs{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,32px)}
+.bar2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:18px}
+.qd{font-size:13px;color:var(--acct);font-weight:600}
+.q{font-size:clamp(19px,2.4vw,22px);font-weight:500;line-height:1.35;margin:6px 0 18px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:transparent}
+.opt b{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:600}
+.opt.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt.ok{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}.opt.ok b{background:var(--ok);color:var(--card);border-color:var(--ok)}
+.opt.no{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}.opt.no b{background:var(--bad);color:var(--card);border-color:var(--bad)}
+.fb{margin-top:18px;padding:14px 16px;border-radius:10px;background:var(--soft)}
+.go{background:var(--acc);color:#111;border-color:var(--acc);font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.empty{text-align:center;padding:30px 0}
+</style>
+<main class="band" style="padding-top:0"><div class="wrap">
+  <div class="tabs" role="tablist">
+    <button role="tab" data-t="today" aria-selected="true" id="ttoday">Today</button>
+    <button role="tab" data-t="practice" aria-selected="false">Practice</button>
+    <button role="tab" data-t="cards" aria-selected="false">Flashcards</button>
+    <button role="tab" data-t="acro" aria-selected="false">Acronyms</button>
+    <button role="tab" data-t="dump" aria-selected="false">Brain dump</button>
+    <button role="tab" data-t="exam" aria-selected="false">Mock exam</button>
+  </div>
+
+<style>
+textarea{width:100%;min-height:96px;font:16px/1.5 Geist,system-ui,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:12px}
+textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.lbl{display:block;font-weight:500;margin:18px 0 8px}
+.why{margin-top:18px;padding:16px;border:1px dashed var(--acc);border-radius:12px}
+.big{font-size:clamp(44px,8vw,64px);font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.stats3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 20px}
+.stats3>div{border-top:2px solid var(--ink);padding-top:8px}
+.boxes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end;height:90px;margin-top:10px}
+.boxes div{background:var(--ink);border-radius:4px 4px 0 0;min-height:2px}
+.boxl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;font-size:13px;color:var(--mute);text-align:center}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--acc)}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+</style>
+  <section id="today" class="panel"><div id="tbox"></div></section>
+
+  <section id="acro" class="panel" hidden>
+    <div class="bar2"><div class="row" style="margin:0"><select id="af" aria-label="Acronym set"><option value="all">All acronyms</option><option value="learn">Still learning</option></select><select id="am" aria-label="Drill mode"><option value="type">Type it</option><option value="pick">Pick it</option></select></div><span class="mute small" id="acount"></span></div>
+    <div id="abox"></div>
+  </section>
+
+  <section id="dump" class="panel" hidden><div id="dbox"></div></section>
+
+  <section id="practice" class="panel" hidden>
+    <div class="bar2"><select id="pf" aria-label="Question set"></select><span class="mute small" id="pcount"></span></div>
+    <div id="pq"></div>
+  </section>
+
+<style>
+.fc{min-height:240px;display:grid;place-items:center;text-align:center;padding:28px;border:1px solid var(--line);border-radius:14px;cursor:pointer;background:transparent;width:100%}
+.fc .t{font-size:clamp(24px,4vw,34px);font-weight:500;line-height:1.15}
+.fc .d{font-size:18px;line-height:1.5;max-width:60ch}
+.fc.back{border-color:var(--acc)}
+.known{color:var(--ok);font-weight:600}
+</style>
+  <section id="cards" class="panel" hidden>
+    <div class="bar2"><select id="cf" aria-label="Card set"></select><span class="mute small" id="ccount"></span></div>
+    <div id="cbox"></div>
+    <div class="row"><button id="cprev">Previous</button><button id="cnext">Next</button><button id="cmiss">Forgot it</button><button id="cgot" class="go">Recalled it</button><button id="cshuf">Shuffle</button></div>
+    <p class="mute small">Say the definition out loud, then flip; grading unlocks once the answer shows. Tap the card or press space to flip; arrow keys move. Grading a card schedules its next review.</p>
+  </section>
+
+<style>
+.timer{font-size:28px;font-weight:500;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--bad)}
+.dots{display:flex;flex-wrap:wrap;gap:4px;margin-top:18px}
+.dots button{min-height:40px;min-width:40px;padding:0;font-size:12px;border-radius:6px}
+.dots .f{outline:2px dashed var(--acct);outline-offset:-4px}.dots .a{background:var(--ink);color:var(--bg)}.dots .cur{outline:2px solid var(--acc)}
+.res{font-size:clamp(48px,10vw,80px);font-weight:500;line-height:1}
+.rv{border-top:1px solid var(--line);padding:14px 0}
+</style>
+  <section id="exam" class="panel" hidden><div id="ebox"></div></section>
+
+  <div class="row" style="justify-content:space-between;align-items:center">
+    <span class="mute small">Progress is saved in this browser only. Questions are original practice items, not real exam content.</span>
+    <span id="rst"><button id="reset">Reset progress</button></span>
+  </div>
+  <p class="mute small" style="margin-top:20px">Version <span id="ver"></span> · <button id="wn" style="min-height:32px;padding:4px 10px">What's new</button></p>
+</div></main>
+
+<style>
+.upd{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;max-width:560px;margin:0 auto;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.upd[hidden],.ov[hidden]{display:none}
+.ov{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px}
+.ov>div{background:var(--card);color:var(--ink);border-radius:16px;max-width:540px;width:100%;max-height:85vh;overflow:auto;padding:24px}
+.ov h3{margin:18px 0 4px;font-weight:500}.ov ul{margin:6px 0 0;padding-left:20px}
+</style>
+<div class="upd" id="upd" role="status" hidden><span id="updtxt">A new version is available.</span><span style="display:flex;gap:8px;flex:none"><button id="updlater" style="background:transparent;color:inherit;border-color:transparent">Later</button><button class="go" id="updgo">Update</button></span></div>
+<div class="ov" id="wnov" hidden role="dialog" aria-modal="true" aria-labelledby="wnh"><div><h2 id="wnh" style="font-size:28px">What's new</h2><div id="wnbody"></div><div class="row"><button class="go" id="wnclose">Got it</button></div></div></div>
+<script>
+{
+const D=[{n:'General Security Concepts',w:12},{n:'Threats, Vulnerabilities & Mitigations',w:22},{n:'Security Architecture',w:18},{n:'Security Operations',w:28},{n:'Program Management & Oversight',w:20}];
+const Q=[
+// Domain 1
+{id:'q001',d:0,q:'A company installs fencing and bollards around its data center. Which control category is this?',o:['Technical','Managerial','Physical','Operational'],a:2,e:'Fences and bollards are tangible barriers, so they are physical controls (they are also preventive and deterrent by type).'},
+{id:'q002',d:0,q:'Which provides non-repudiation for an email message?',o:['Symmetric encryption','A digital signature','A hash alone','TLS'],a:1,e:'A digital signature is made with the sender\'s private key, so the sender cannot credibly deny sending it. A hash alone proves integrity, not origin.'},
+{id:'q003',d:0,q:'In a Zero Trust architecture, which component decides whether a subject is granted access to a resource?',o:['Policy Enforcement Point','Policy Engine','Implicit trust zone','Data plane gateway'],a:1,e:'The Policy Engine (control plane) makes the decision; the Policy Administrator relays it and the Policy Enforcement Point (data plane) enforces it.'},
+{id:'q004',d:0,q:'An administrator wants to confirm a downloaded installer was not altered. What should they do?',o:['Encrypt the installer with AES before running it','Compare its SHA-256 hash to the vendor\'s published value','Check its file size','Scan it with a network vulnerability scanner'],a:1,e:'Matching hashes demonstrates integrity. File size can stay the same after tampering.'},
+{id:'q005',d:0,q:'Adding a random value to each password before hashing primarily defends against:',o:['Keyloggers capturing typed passwords','Rainbow table attacks','Phishing emails that steal credentials','Shoulder surfing'],a:1,e:'A salt makes every hash unique, so precomputed rainbow tables are useless.'},
+{id:'q006',d:0,q:'Alice wants only Bob to read a message. Using asymmetric encryption, which key encrypts it?',o:['Alice\'s private key','Alice\'s public key','Bob\'s public key','Bob\'s private key'],a:2,e:'Encrypt with the recipient\'s public key; only the recipient\'s private key can decrypt it.'},
+{id:'q007',d:0,q:'Fake AWS credentials are planted in a code repository and alert the SOC if anyone uses them. This is a:',o:['Honeynet','Honeytoken','Honeyfile','DNS sinkhole'],a:1,e:'A honeytoken is fake data (such as credentials) that has no legitimate use, so any use signals an intrusion.'},
+{id:'q008',d:0,q:'During change management, what documents how to return a system to its prior state if a change fails?',o:['Impact analysis','Backout plan','Maintenance window','Allow list'],a:1,e:'The backout plan is the rollback procedure if the change goes wrong.'},
+{id:'q009',d:0,q:'Which technique makes a weak password harder to brute-force by hashing it thousands of times?',o:['Key stretching','Key escrow','Steganography','Obfuscation'],a:0,e:'Key stretching (PBKDF2, bcrypt) adds computational cost to each guess.'},
+{id:'q010',d:0,q:'Which provides real-time certificate revocation status without downloading a full list?',o:['CRL','OCSP','CSR','Root of trust'],a:1,e:'OCSP queries the status of one certificate; a CRL is a full list that must be downloaded.'},
+{id:'q011',d:0,q:'A team compares current security controls against a framework to see what is missing. This is a:',o:['Gap analysis','Penetration test','Tabletop exercise','Root cause analysis'],a:0,e:'A gap analysis measures the difference between where you are and where a standard says you should be.'},
+{id:'q012',d:0,q:'Replacing a credit card number with a random value that maps back to it in a secure vault is:',o:['Data masking','Hashing','Tokenization','Salting'],a:2,e:'Tokenization substitutes a token that can be mapped back via a vault. Masking just hides part of the value.'},
+// Domain 2
+{id:'q013',d:1,q:'A user gets a text message with a link claiming their package is delayed. This is:',o:['Vishing','Smishing','Whaling','Pharming'],a:1,e:'Smishing is SMS phishing. Vishing is voice; whaling targets executives.'},
+{id:'q014',d:1,q:'Attackers compromise an industry forum their targets often visit and plant malware there. This is a:',o:['Watering hole attack','Typosquatting attack','Brute-force attack','Replay attack'],a:0,e:'A watering hole attack infects a site the target group trusts and visits.'},
+{id:'q015',d:1,q:'What is the BEST mitigation for SQL injection?',o:['Encrypting the database and rotating its keys','Parameterized queries with input validation','A stronger admin password','Disabling ICMP'],a:1,e:'Parameterized (prepared) statements keep user input from being run as SQL code.'},
+{id:'q016',d:1,q:'An attacker logs in by trying "Winter2026!" against hundreds of accounts, slowly. This is:',o:['Credential stuffing','Brute force','Password spraying','Dictionary attack on one account'],a:2,e:'Spraying tries a few common passwords across many accounts to avoid lockouts.'},
+{id:'q017',d:1,q:'Which threat actor typically has the most resources and conducts long-term, stealthy campaigns?',o:['Unskilled attacker','Hacktivist','Nation-state','Insider threat'],a:2,e:'Nation-state actors run advanced persistent threats (APTs) with high funding and sophistication.'},
+{id:'q018',d:1,q:'Code that sits dormant until a specific date or event, then deletes files, is a:',o:['Worm','Logic bomb','Kernel-mode rootkit','Keylogger'],a:1,e:'A logic bomb triggers on a condition such as a date or an employee being removed from payroll.'},
+{id:'q019',d:1,q:'An attacker sends forged ARP replies so traffic flows through their machine. This enables a(n):',o:['On-path attack','DDoS','Privilege escalation','Directory traversal'],a:0,e:'ARP poisoning places the attacker between hosts, an on-path (man-in-the-middle) attack.'},
+{id:'q020',d:1,q:'Which mitigation BEST limits lateral movement after a workstation is compromised?',o:['Network segmentation','Full disk encryption','Longer passwords','Code signing'],a:0,e:'Segmentation restricts what a compromised host can reach.'},
+{id:'q021',d:1,q:'Malware is inserted into a trusted vendor\'s software update and pushed to its customers. This is a:',o:['Supply chain attack','Zero-day in the OS','Watering hole attack','Rogue access point'],a:0,e:'Compromising a vendor to reach its customers is a supply chain attack.'},
+{id:'q022',d:1,q:'Which BEST prevents captured authentication traffic from being reused later?',o:['Timestamps or nonces in the protocol','Longer and more complex passwords','MAC address filtering on every switch port','Disabling SSID broadcast'],a:0,e:'Replay attacks resend valid data; timestamps, nonces and session tokens make old messages invalid.'},
+{id:'q023',d:1,q:'A web form stores a comment containing a script that runs in other users\' browsers. This is:',o:['Blind SQL injection','Stored cross-site scripting','Cross-site request forgery (CSRF)','Buffer overflow'],a:1,e:'Persistent (stored) XSS saves the script on the server, where it runs for each visitor.'},
+{id:'q024',d:1,q:'A program checks a file\'s permissions, then the file is swapped before it is used. This is a:',o:['Memory leak','Race condition (TOCTOU)','Integer overflow (wraparound) error','Pointer dereference'],a:1,e:'Time-of-check to time-of-use is a race condition between the check and the use.'},
+{id:'q025',d:1,q:'An attacker registers "micros0ft-support.com" to catch mistyped or misread URLs. This is:',o:['Typosquatting','Domain hijacking','DNS poisoning','Pretexting'],a:0,e:'Typosquatting relies on look-alike domain names.'},
+// Domain 3
+{id:'q026',d:2,q:'Under the shared responsibility model for IaaS, who patches the guest operating system?',o:['The cloud provider','The customer','The hardware vendor','Nobody; it is automatic'],a:1,e:'In IaaS, the provider secures the physical hosts and hypervisor; the customer manages the OS and above.'},
+{id:'q027',d:2,q:'Admins must connect to a hardened host before reaching servers in a secure zone. That host is a:',o:['Jump server','Proxy server','Load balancer','Honeypot'],a:0,e:'A jump server (jump box) is the single controlled entry point to a secure network.'},
+{id:'q028',d:2,q:'A firewall blocks all traffic when it fails. This is:',o:['Fail-open','Fail-closed','Active/passive','Inline monitoring'],a:1,e:'Fail-closed favors security over availability; fail-open lets traffic pass.'},
+{id:'q029',d:4,q:'The business can lose at most 4 hours of data. Which metric is this?',o:['RTO','RPO','MTTR','MTBF'],a:1,e:'Recovery Point Objective is the maximum acceptable data loss, measured in time. RTO is how long restoration may take.'},
+{id:'q030',d:2,q:'Which recovery site is fully equipped with current data and can take over almost immediately?',o:['Cold site','Warm site','Hot site','Mobile site'],a:2,e:'A hot site is ready to run with near-real-time data. Warm sites need some setup; cold sites need nearly everything.'},
+{id:'q031',d:2,q:'Which device inspects HTTP traffic to block attacks like XSS and SQL injection on a web app?',o:['Stateful layer 4 firewall','Web application firewall','NAC','Site-to-site IPSec VPN'],a:1,e:'A WAF works at layer 7 and understands web application traffic.'},
+{id:'q032',d:2,q:'A cloud model combining SD-WAN with security services such as SWG, CASB and ZTNA is:',o:['SASE','SCADA','SDN','SOAR'],a:0,e:'Secure Access Service Edge (SASE) delivers networking and security together from the cloud.'},
+{id:'q033',d:2,q:'An industrial control network has no physical or logical connection to any other network. It is:',o:['Segmented by VLAN','Air-gapped','Behind a screened subnet','In a DMZ'],a:1,e:'An air gap means physical isolation with no network path in or out.'},
+{id:'q034',d:2,q:'Data about EU citizens must be stored and processed under EU law. This concept is:',o:['Data sovereignty','Data masking','Data classification','Data retention'],a:0,e:'Data sovereignty means data is subject to the laws of the country where it is collected or stored.'},
+{id:'q035',d:2,q:'Defining servers and networks in version-controlled templates that deploy identically each time is:',o:['Infrastructure as code','Serverless','Virtualization','Container orchestration'],a:0,e:'IaC makes deployments repeatable and auditable, which reduces configuration drift.'},
+{id:'q036',d:2,q:'Which protects data at rest on a stolen laptop?',o:['TLS 1.3 for all connections','Full disk encryption','IPSec','Port security'],a:1,e:'FDE (for example, BitLocker) encrypts stored data. TLS and IPSec protect data in transit.'},
+{id:'q037',d:2,q:'Two web servers share traffic simultaneously so either can carry the load if one fails. This is:',o:['Active/passive failover clustering','Active/active load balancing','Cold standby','Tape rotation'],a:1,e:'Active/active means all nodes serve traffic at once.'},
+// Domain 4
+{id:'q038',d:3,q:'After containing a malware outbreak, what is the NEXT incident response phase?',o:['Preparation','Eradication','Lessons learned','Detection'],a:1,e:'Order: Preparation, Detection, Analysis, Containment, Eradication, Recovery, Lessons learned.'},
+{id:'q039',d:3,q:'Collecting forensic evidence, which should be captured FIRST?',o:['Hard drive image','System RAM','Archived backups','Firewall logs on a remote server'],a:1,e:'Follow the order of volatility: memory is lost at power-off, so capture it before disk.'},
+{id:'q040',d:3,q:'Which tool collects and correlates logs from many sources and raises alerts?',o:['SIEM','DLP','HSM','WAF'],a:0,e:'A SIEM aggregates and correlates log data for detection and reporting.'},
+{id:'q041',d:3,q:'Which email record lists the servers authorized to send mail for a domain?',o:['DKIM','SPF','DMARC','MX'],a:1,e:'SPF lists permitted senders. DKIM signs messages; DMARC sets policy and reporting using SPF and DKIM results.'},
+{id:'q042',d:3,q:'A user signs in with a password and a PIN. How many authentication factors is this?',o:['One','Two','Three','Zero'],a:0,e:'Both are "something you know", which is a single factor.'},
+{id:'q043',d:3,q:'Which lets a user log in to many partner web apps with one corporate identity, using XML assertions?',o:['SAML','RADIUS','LDAP','Kerberos'],a:0,e:'SAML exchanges XML assertions between an identity provider and service providers for federated SSO.'},
+{id:'q044',d:3,q:'Files are labelled Secret and Top Secret, and the OS enforces access by clearance. This is:',o:['DAC','RBAC','MAC','ABAC'],a:2,e:'Mandatory Access Control uses labels and clearances that users cannot change.'},
+{id:'q045',d:3,q:'A scan reports a vulnerability that does not actually exist on the system. This is a:',o:['False negative','True positive','False positive','True negative'],a:2,e:'A false positive is an alert with no real issue behind it.'},
+{id:'q046',d:3,q:'Which standard scores the severity of a vulnerability from 0 to 10?',o:['CVE','CVSS','NIST CSF','SCAP'],a:1,e:'CVSS scores severity; CVE is just the identifier.'},
+{id:'q047',d:3,q:'An unknown attachment is opened in an isolated environment to watch its behavior. This is:',o:['Sandboxing','Hardening','Fuzzing','Quarantining'],a:0,e:'A sandbox runs code safely away from production systems.'},
+{id:'q048',d:3,q:'Which tool stops employees from emailing files that contain customer SSNs?',o:['DLP','IDS','EDR','NGFW only'],a:0,e:'Data loss prevention inspects content and blocks sensitive data leaving the organization.'},
+{id:'q049',d:3,q:'Documenting everyone who handled evidence, and when, maintains the:',o:['Legal hold','Chain of custody','Order of volatility','Retention policy'],a:1,e:'Chain of custody proves evidence integrity for court.'},
+{id:'q050',d:3,q:'Which Wi-Fi standard uses SAE to replace the pre-shared key handshake?',o:['WEP','WPA2-PSK','WPA3','WPS'],a:2,e:'WPA3 uses Simultaneous Authentication of Equals, which resists offline dictionary attacks.'},
+{id:'q051',d:3,q:'Which platform automates playbook responses such as isolating hosts and blocking IPs?',o:['SOAR','SIEM','IPS','CASB'],a:0,e:'SOAR (orchestration, automation and response) runs automated playbooks.'},
+{id:'q052',d:3,q:'An employee is terminated. What should happen to their accounts FIRST?',o:['Delete all their files','Disable the accounts immediately','Reset their password and wait a week','Leave them for 30 days'],a:1,e:'Deprovisioning starts with disabling access promptly; data is preserved for review.'},
+// Domain 5
+{id:'q053',d:4,q:'A $100,000 asset has an exposure factor of 25% and an ARO of 0.5. What is the ALE?',o:['$25,000','$12,500','$50,000','$6,250'],a:1,e:'SLE = $100,000 × 0.25 = $25,000. ALE = SLE × ARO = $25,000 × 0.5 = $12,500.'},
+{id:'q054',d:4,q:'Buying cybersecurity insurance is which risk response?',o:['Accept','Avoid','Transfer','Mitigate'],a:2,e:'Insurance shifts the financial impact to a third party, which is transfer.'},
+{id:'q055',d:4,q:'Which document tracks identified risks, their owners, likelihood, impact and status?',o:['Risk register','SLA','MOU','Acceptable use policy'],a:0,e:'A risk register is the central list of risks and how they are being treated.'},
+{id:'q056',d:4,q:'Which agreement defines a vendor\'s guaranteed uptime and penalties for missing it?',o:['NDA','SLA','MOU','BPA'],a:1,e:'A Service Level Agreement sets measurable performance targets.'},
+{id:'q057',d:4,q:'Under GDPR, the organization that decides why and how personal data is processed is the:',o:['Data processor','Data controller','Data custodian','Data subject'],a:1,e:'The controller sets purpose and means; the processor acts on its behalf.'},
+{id:'q058',d:4,q:'Testers receive full network diagrams and source code before testing. This is a(n):',o:['Unknown environment test','Known environment test','Partially known test','Bug bounty'],a:1,e:'Known environment (white box) testing gives testers full information.'},
+{id:'q059',d:4,q:'Which process identifies critical functions and the impact of losing them?',o:['Business impact analysis','Vulnerability scan','Tabletop exercise','Third-party due diligence review'],a:0,e:'A BIA identifies critical processes and sets recovery targets such as RTO and RPO.'},
+{id:'q060',d:4,q:'The amount of risk an organization is willing to pursue to achieve its goals is its:',o:['Risk appetite','Inherent risk','Residual risk','Risk tolerance'],a:0,e:'Risk appetite is the broad level of risk accepted in pursuit of objectives.'},
+{id:'q061',d:4,q:'Sending simulated phishing emails to staff is part of:',o:['Security awareness training','Penetration testing of the email servers','Change management','Data retention'],a:0,e:'Phishing campaigns measure and improve user awareness.'},
+{id:'q062',d:4,q:'Before signing a new vendor, a company reviews its security practices and financial health. This is:',o:['Due diligence','Right-to-audit','Attestation','Offboarding'],a:0,e:'Due diligence is the investigation done before entering the relationship.'},
+{id:'q063',d:4,q:'Risk that remains after controls are applied is:',o:['Inherent risk','Residual risk','Risk appetite','Exposure factor'],a:1,e:'Residual risk equals inherent risk minus the effect of controls.'},
+{id:'q064',d:4,q:'Which GDPR right lets individuals request that their personal data be deleted?',o:['Right to be forgotten','Right of access to their records','Data portability','Legal hold'],a:0,e:'The right to erasure, often called the right to be forgotten.'},
+// ---- Expanded bank ----
+// Domain 1
+{id:'q065',d:0,q:'A legacy server cannot be patched, so it is isolated on its own VLAN with strict ACLs. The isolation is which control type?',o:['Preventive only','Compensating','Directive','Deterrent'],a:1,e:'A compensating control is an alternative safeguard used when the primary control (patching) is not possible.'},
+{id:'q066',d:0,q:'A sign reads "This area is monitored by CCTV." Which control type does the sign itself represent?',o:['Detective','Corrective','Deterrent','Technical'],a:2,e:'The sign discourages attempts, which makes it a deterrent. The camera recording would be detective.'},
+{id:'q067',d:0,q:'Reviewing firewall logs each morning to spot suspicious connections is which control type?',o:['Detective','Preventive','Compensating','Directive'],a:0,e:'Log review identifies events after they occur, which makes it detective.'},
+{id:'q068',d:0,q:'After a ransomware attack, servers are restored from clean backups. The restore is which control type?',o:['Deterrent','Corrective','Directive','Preventive'],a:1,e:'Corrective controls fix or restore systems after an incident.'},
+{id:'q069',d:0,q:'A policy stating that employees must lock their screens when leaving their desks is which control type?',o:['Directive','Detective','Corrective','Physical'],a:0,e:'Directive controls instruct people what to do, usually through policies and procedures.'},
+{id:'q070',d:0,q:'Which dedicated hardware device generates, stores and manages cryptographic keys for many servers?',o:['TPM','HSM','KMS agent on each host','Smart card'],a:1,e:'A hardware security module is a tamper-resistant appliance for key management at scale. A TPM is a chip built into one device.'},
+{id:'q071',d:0,q:'Which chip on a laptop motherboard stores keys for full disk encryption and supports secure boot measurements?',o:['HSM','TPM','Secure enclave in the cloud','NIC'],a:1,e:'The Trusted Platform Module is built into the device and protects keys and boot integrity.'},
+{id:'q072',d:0,q:'One certificate must secure www.example.com, mail.example.com and shop.example.com. Which type fits BEST?',o:['Wildcard certificate','Code-signing certificate','Root certificate','Self-signed user certificate'],a:0,e:'A wildcard (*.example.com) covers all first-level subdomains. A SAN certificate listing each name would also work.'},
+{id:'q073',d:0,q:'Hiding a message inside the pixels of an image file is:',o:['Tokenization','Steganography','Hashing','Data masking'],a:1,e:'Steganography conceals the existence of data inside other data.'},
+{id:'q074',d:0,q:'A trusted third party holds a copy of encryption keys so data can be recovered if a key is lost. This is:',o:['Key stretching','Key escrow','Key exchange','Key rotation'],a:1,e:'Key escrow stores keys with a third party for recovery or lawful access.'},
+{id:'q075',d:0,q:'Why is ECC often chosen for mobile and IoT devices?',o:['It uses a single shared key, so it needs far less processing power','It offers equal strength with smaller keys and less processing','It is symmetric','It cannot be broken'],a:1,e:'Elliptic curve cryptography gives strength comparable to RSA with much smaller keys, which saves power and bandwidth.'},
+{id:'q076',d:0,q:'Using ephemeral keys (ECDHE) so a stolen server private key cannot decrypt past sessions provides:',o:['Non-repudiation','Perfect forward secrecy','Key escrow','Certificate pinning in the client'],a:1,e:'Perfect forward secrecy generates unique session keys, so earlier traffic stays protected even if the long-term key leaks.'},
+// Domain 2
+{id:'q077',d:1,q:'A caller claims to be from the help desk and invents a story about a system migration to get a user\'s password. This is:',o:['Pretexting','Tailgating','Watering hole','Smishing'],a:0,e:'Pretexting uses a fabricated scenario to make the request seem legitimate.'},
+{id:'q078',d:1,q:'An attacker uses a compromised CFO email account to ask accounting for an urgent wire transfer. This is:',o:['Business email compromise','Typosquatting','Vishing using a spoofed caller ID','Spam'],a:0,e:'BEC abuses a real or convincingly spoofed business email account for financial fraud.'},
+{id:'q079',d:1,q:'An unauthorized person walks through a badge-controlled door right behind an employee without being noticed. This is:',o:['Shoulder surfing','Tailgating','Pretexting','Dumpster diving'],a:1,e:'Tailgating is following an authorized person through a secured entrance.'},
+{id:'q080',d:1,q:'An attacker sets up an access point with the same SSID as the corporate Wi-Fi to capture logins. This is a(n):',o:['Evil twin','Bluejacking attack','Jamming attack','WPS attack'],a:0,e:'An evil twin impersonates a legitimate access point.'},
+{id:'q081',d:1,q:'Users typing the correct bank URL are sent to a malicious IP because the resolver\'s cache was altered. This is:',o:['Typosquatting','DNS poisoning','ARP poisoning','Session hijacking'],a:1,e:'DNS cache poisoning corrupts name-to-IP mappings.'},
+{id:'q082',d:1,q:'Attackers send small spoofed queries to open DNS resolvers, which flood the victim with large responses. This is a(n):',o:['Amplified (reflected) DDoS','Replay attack using captured DNS replies','On-path attack','Brute-force attack'],a:0,e:'Amplification abuses services whose responses are much larger than the requests, aimed at a spoofed victim address.'},
+{id:'q083',d:1,q:'A web request includes "../../../etc/passwd" to read files outside the web root. This is:',o:['Directory traversal','XSS','CSRF','LDAP injection via the search field'],a:0,e:'Directory (path) traversal uses ../ sequences to escape the intended folder.'},
+{id:'q084',d:1,q:'A standard user exploits a kernel flaw and gains administrator rights. This is:',o:['Lateral movement between hosts','Privilege escalation','Pivoting','Persistence'],a:1,e:'Gaining higher permissions than granted is privilege escalation.'},
+{id:'q085',d:1,q:'Malware runs entirely in memory through PowerShell and writes nothing to disk. This is:',o:['A boot sector virus','Fileless malware','Adware','A logic bomb'],a:1,e:'Fileless malware lives in memory and abuses legitimate tools, which makes signature scanning less effective.'},
+{id:'q086',d:1,q:'Which malware spreads across a network by itself, without any user action?',o:['Trojan','Worm','Spyware','Logic bomb'],a:1,e:'Worms self-replicate across networks; Trojans need a user to run them.'},
+{id:'q087',d:1,q:'A user account logs in from New York and Singapore within 10 minutes. This indicator is:',o:['Impossible travel','Resource exhaustion','Account lockout','Concurrent session limit'],a:0,e:'Impossible travel suggests stolen credentials being used from another location.'},
+{id:'q088',d:1,q:'A marketing team signs up for an unapproved cloud file-sharing service with company data. This is:',o:['Shadow IT','An insider APT','A supply chain attack','Hacktivism'],a:0,e:'Shadow IT is technology used without the IT or security team\'s approval.'},
+{id:'q089',d:1,q:'Installing a mobile app from a website instead of the official app store is:',o:['Jailbreaking','Sideloading','Rooting','Bluesnarfing'],a:1,e:'Sideloading bypasses store vetting. Jailbreaking or rooting removes OS restrictions.'},
+{id:'q090',d:1,q:'A storage bucket holding customer records is left publicly readable. This vulnerability is a:',o:['Zero-day','Misconfiguration','Race condition','Buffer overflow'],a:1,e:'Insecure cloud settings are misconfigurations, one of the most common causes of breaches.'},
+{id:'q091',d:1,q:'Removing default accounts, closing unused ports and disabling unneeded services is called:',o:['Hardening','Sandboxing','Fuzzing','Patching'],a:0,e:'Hardening reduces the attack surface.'},
+// Domain 3
+{id:'q092',d:2,q:'Developers upload functions that run on demand; the provider manages all servers. This model is:',o:['IaaS','Serverless','On-premises','Thick client'],a:1,e:'Serverless (function as a service) hides server management entirely from the customer.'},
+{id:'q093',d:1,q:'Malware breaks out of a guest virtual machine and reaches the hypervisor. This is:',o:['VM sprawl','VM escape','Container drift','Live migration'],a:1,e:'VM escape breaks isolation between a guest and the host.'},
+{id:'q094',d:2,q:'Which systems control physical processes such as power grids and water treatment?',o:['ICS/SCADA','SD-WAN','CASB','VDI'],a:0,e:'Industrial control systems and SCADA run physical infrastructure, often on legacy, hard-to-patch equipment.'},
+{id:'q095',d:2,q:'A common weakness of cheap IoT devices is:',o:['Too many automatic security updates','Default or hard-coded credentials','Mandatory MFA','Excessive logging'],a:1,e:'IoT devices often ship with weak default credentials and rarely receive patches.'},
+{id:'q096',d:2,q:'A site-to-site IPSec VPN encrypts the entire original packet, including its header. Which mode is this?',o:['Transport mode','Tunnel mode','Split tunnel','Aggressive mode'],a:1,e:'Tunnel mode wraps the whole packet in a new one. Transport mode protects only the payload.'},
+{id:'q097',d:2,q:'Devices must authenticate through RADIUS before a switch port allows network access. This is:',o:['802.1X','Port mirroring','Spanning tree','VLAN hopping'],a:0,e:'IEEE 802.1X provides port-based network access control.'},
+{id:'q098',d:2,q:'A server sits in front of web servers, receiving client requests and forwarding them inward. This is a:',o:['Forward proxy','Reverse proxy','Jump server','Honeypot'],a:1,e:'A reverse proxy represents the servers; a forward proxy represents the clients.'},
+{id:'q099',d:2,q:'Which can actively block malicious traffic because it sits inline?',o:['IDS','IPS','Passive network tap','NetFlow collector'],a:1,e:'An IPS is inline and can drop traffic; an IDS monitors a copy and alerts.'},
+{id:'q100',d:2,q:'Backup data centers are placed in different regions so one hurricane cannot take out both. This is:',o:['Geographic dispersal','Load balancing across local servers','Clustering','Multipathing'],a:0,e:'Geographic dispersal protects against regional disasters.'},
+{id:'q101',d:2,q:'Which provides power for a few minutes during an outage until generators start?',o:['PDU','UPS','Surge protector','Dual NICs'],a:1,e:'An uninterruptible power supply bridges short gaps; generators handle longer outages.'},
+{id:'q102',d:2,q:'Which protects sensitive data while it is being processed in memory?',o:['Full disk encryption','A secure enclave','TLS','File permissions'],a:1,e:'Secure enclaves (confidential computing) protect data in use.'},
+{id:'q103',d:2,q:'Where should a public-facing web server be placed?',o:['Internal LAN','Screened subnet','Management VLAN','Air-gapped network'],a:1,e:'A screened subnet (formerly DMZ) exposes public services while separating them from the internal network.'},
+{id:'q104',d:2,q:'Labeling data as Public, Sensitive or Confidential mainly helps an organization:',o:['Apply protections that match its value','Encrypt every file with the same strong key','Eliminate backups','Avoid audits'],a:0,e:'Classification decides which handling and security controls apply to each type of data.'},
+// Domain 4
+{id:'q105',d:3,q:'Group Policy enforces the same approved security settings on every workstation. This is a:',o:['Secure baseline','Honeypot','Risk register','Sandbox'],a:0,e:'A secure baseline is the standard hardened configuration applied and monitored across systems.'},
+{id:'q106',d:3,q:'Which tool enforces screen locks and can remotely wipe lost company phones?',o:['MDM','SIEM','WAF','DLP'],a:0,e:'Mobile device management enforces policies on mobile devices.'},
+{id:'q107',d:3,q:'The company buys phones, owns them and lets employees use them personally. This model is:',o:['BYOD','COPE','CYOD','VDI'],a:1,e:'Corporate-owned, personally enabled. CYOD means employees choose from approved company devices.'},
+{id:'q108',d:3,q:'Which login method is MOST resistant to phishing?',o:['SMS one-time code sent to a registered phone','FIDO2 security key or passkey','Security questions','Email magic link'],a:1,e:'FIDO2/WebAuthn binds the credential to the real site, so a fake site cannot use it.'},
+{id:'q109',d:3,q:'Admins receive elevated rights only for a short window, through an approved checkout process. This is:',o:['Just-in-time access with PAM','Role-based access with permanent admin groups','Single sign-on','Discretionary access'],a:0,e:'Privileged access management with just-in-time elevation reduces standing admin rights.'},
+{id:'q110',d:3,q:'Which authentication protocol issues tickets from a Key Distribution Center?',o:['RADIUS','Kerberos','TACACS+','SAML'],a:1,e:'Kerberos uses a KDC to issue ticket-granting tickets and service tickets.'},
+{id:'q111',d:3,q:'A user lets a printing app access their cloud photos without giving it their password. This uses:',o:['OAuth','LDAP','NTLM','PAP'],a:0,e:'OAuth delegates authorization through tokens without sharing credentials.'},
+{id:'q112',d:3,q:'Analysts proactively search for attackers who may have evaded existing alerts. This is:',o:['Threat hunting','Vulnerability scanning','Penetration testing','Patch management'],a:0,e:'Threat hunting assumes a breach and looks for evidence of it.'},
+{id:'q113',d:3,q:'The company resolver refuses to resolve known malicious domains. This is:',o:['DNS filtering','DNSSEC','Split DNS','Zone transfer'],a:0,e:'DNS filtering blocks lookups for bad domains. DNSSEC validates that answers are authentic.'},
+{id:'q114',d:3,q:'Which provides metadata about network flows (who talked to whom, when, how much) without full packet capture?',o:['NetFlow','Syslog','SNMP traps','Packet capture'],a:0,e:'NetFlow and similar flow records summarize traffic conversations.'},
+{id:'q115',d:3,q:'A company pays outside researchers who responsibly report vulnerabilities. This is a:',o:['Bug bounty program','Red team engagement','Tabletop exercise','Code review'],a:0,e:'Bug bounties reward external researchers for responsible disclosure.'},
+{id:'q116',d:3,q:'Staff walk through a ransomware scenario in a conference room, discussing each step without touching systems. This is a:',o:['Tabletop exercise','Full-scale simulation','Failover test','Penetration test'],a:0,e:'A tabletop exercise is discussion-based testing of an incident response plan.'},
+{id:'q117',d:3,q:'When imaging a suspect hard drive, what prevents any changes to the original evidence?',o:['Write blocker','Degausser','Hash collision','Data sanitization'],a:0,e:'A write blocker allows reading while blocking writes; hashing then verifies the copy.'},
+{id:'q118',d:3,q:'Which detects unauthorized changes to critical system files?',o:['File integrity monitoring','Load balancing','Port security with MAC address limits','NAT'],a:0,e:'FIM compares file hashes against a known good baseline and alerts on changes.'},
+{id:'q119',d:3,q:'Which protocol should replace Telnet for remote administration?',o:['SSH','FTP','SNMPv1','HTTP'],a:0,e:'SSH encrypts the session; Telnet sends everything, including passwords, in cleartext.'},
+{id:'q120',d:3,q:'Which port does LDAP over TLS (LDAPS) use by default?',o:['389','636','443','3389'],a:1,e:'LDAPS uses 636. Plain LDAP is 389, HTTPS is 443 and RDP is 3389.'},
+{id:'q121',d:3,q:'During lessons learned, the team works out the underlying reason the incident happened. This is:',o:['Root cause analysis','Threat intelligence','E-discovery','Legal hold'],a:0,e:'Root cause analysis finds the fundamental cause so it can be fixed.'},
+// Domain 5
+{id:'q122',d:4,q:'Which governance document gives step-by-step instructions for a specific task?',o:['Policy','Standard','Procedure','Guideline'],a:2,e:'Policies state intent, standards set mandatory specifics, procedures give the steps and guidelines are recommendations.'},
+{id:'q123',d:4,q:'One employee creates vendors and a different employee approves payments. This is:',o:['Job rotation','Separation of duties','Least privilege access','Mandatory vacation'],a:1,e:'Separation of duties keeps one person from completing a sensitive process alone.'},
+{id:'q124',d:4,q:'Requiring staff to take two consecutive weeks off helps an organization:',o:['Reduce overtime and burnout costs across the team','Detect fraud someone may be hiding','Improve password strength','Speed up patching'],a:1,e:'Mandatory vacation means someone else does the work, which can reveal ongoing fraud.'},
+{id:'q125',d:4,q:'Rating risks as High, Medium or Low is which type of risk analysis?',o:['Quantitative','Qualitative','Statistical','Monte Carlo'],a:1,e:'Qualitative analysis uses relative ratings; quantitative uses dollar values such as SLE and ALE.'},
+{id:'q126',d:4,q:'The average time it takes to repair a failed system is:',o:['MTBF','MTTR','RPO','ARO'],a:1,e:'Mean time to repair. MTBF is mean time between failures.'},
+{id:'q127',d:4,q:'Which report attests that a service provider\'s controls operated effectively over a period of time?',o:['SOC 2 Type II','SOC 2 Type I','Gap analysis','Vulnerability scan'],a:0,e:'Type II tests control effectiveness over a period; Type I covers design at a single point in time.'},
+{id:'q128',d:4,q:'An online store processes credit cards. Which standard must it follow?',o:['HIPAA','PCI DSS','FERPA','SOX'],a:1,e:'PCI DSS applies to any organization that stores, processes or transmits cardholder data.'},
+{id:'q129',d:4,q:'Which role handles day-to-day protection of data, such as running backups and applying access controls?',o:['Data owner','Data custodian','Data subject','Data controller'],a:1,e:'The custodian implements the controls the data owner decides on.'},
+{id:'q130',d:4,q:'Before a penetration test, which document defines scope, timing and permitted techniques?',o:['Rules of engagement','An NDA signed by the testers','Risk register','SLA'],a:0,e:'Rules of engagement set the boundaries and authorization for testing.'},
+{id:'q131',d:4,q:'A vendor contract lets the customer inspect the vendor\'s security controls. This is a:',o:['Right-to-audit clause','Non-compete clause','Force majeure clause','Limitation of liability clause'],a:0,e:'A right-to-audit clause permits assessments of the vendor.'},
+{id:'q132',d:4,q:'Which document tells employees what they may and may not do with company systems?',o:['Acceptable use policy','Business continuity plan','Change log','Data flow diagram'],a:0,e:'The AUP defines permitted and forbidden uses of company resources.'},
+{id:'q133',d:4,q:'A metric that warns when risk exposure is rising, such as the number of unpatched critical servers, is a:',o:['Key risk indicator','Risk appetite statement','Exposure factor','Service level objective'],a:0,e:'KRIs are early-warning measures of increasing risk.'}
+
+];
+const C=[
+[0,'CIA triad','Confidentiality, Integrity, Availability: the three core goals of security.'],
+[0,'Non-repudiation','Proof that a party performed an action and cannot deny it, usually via digital signatures.'],
+[0,'AAA','Authentication, Authorization, Accounting: prove identity, grant rights, log activity.'],
+[0,'Control categories','Technical, Managerial, Operational, Physical.'],
+[0,'Control types','Preventive, Deterrent, Detective, Corrective, Compensating, Directive.'],
+[0,'Zero Trust','Never trust, always verify. Control plane (Policy Engine, Policy Administrator) and data plane (Policy Enforcement Point).'],
+[0,'Hashing','One-way function producing a fixed-length digest, used for integrity. Examples: SHA-256.'],
+[0,'Salt','Random data added before hashing so identical passwords produce different hashes.'],
+[0,'Symmetric encryption','One shared key encrypts and decrypts. Fast. Examples: AES, ChaCha20.'],
+[0,'Asymmetric encryption','Public and private key pair. Examples: RSA, ECC. Used for key exchange and signatures.'],
+[0,'PKI','Public Key Infrastructure: CAs, certificates, registration and revocation (CRL, OCSP).'],
+[0,'Tokenization','Replaces sensitive data with a non-sensitive token mapped in a secure vault.'],
+[0,'Honeypot / honeytoken','Deception: a decoy system / fake data whose use signals an attacker.'],
+[0,'Backout plan','The documented way to roll back a change that fails.'],
+[1,'APT','Advanced Persistent Threat: well-funded, stealthy, long-term attacker, often a nation-state.'],
+[1,'Phishing variants','Smishing (SMS), vishing (voice), spear phishing (targeted), whaling (executives).'],
+[1,'Watering hole','Compromising a site the target group frequently visits.'],
+[1,'Typosquatting','Registering look-alike domains to catch mistyped URLs.'],
+[1,'Password spraying','A few common passwords tried against many accounts.'],
+[1,'Credential stuffing','Reusing breached username/password pairs on other sites.'],
+[1,'SQL injection','Inserting SQL into input fields. Fix: parameterized queries, input validation.'],
+[1,'XSS','Cross-site scripting: malicious script runs in a victim\'s browser. Fix: output encoding, input validation.'],
+[1,'CSRF','Tricks a logged-in user\'s browser into sending an unwanted request. Fix: anti-CSRF tokens.'],
+[1,'Buffer overflow','Writing past a memory buffer to crash or run code. Fix: bounds checking, ASLR, DEP.'],
+[1,'Race condition','TOCTOU: state changes between check and use.'],
+[1,'Ransomware','Encrypts data and demands payment. Defense: offline backups, EDR, patching.'],
+[1,'Logic bomb','Malicious code triggered by a date or event.'],
+[1,'Rootkit','Malware hiding deep in the OS or kernel to keep privileged access.'],
+[1,'On-path attack','Attacker intercepts traffic between two parties, e.g. via ARP poisoning.'],
+[1,'Zero-day','Vulnerability unknown to the vendor, with no patch available yet.'],
+[1,'Supply chain attack','Compromising a vendor or component to reach its customers.'],
+[2,'IaaS / PaaS / SaaS','Customer responsibility shrinks from OS-and-up (IaaS) to apps (PaaS) to data and access (SaaS).'],
+[4,'RTO vs RPO','RTO: max time to restore. RPO: max data loss measured in time.'],
+[2,'Hot / warm / cold site','Ready now / partly equipped / space and power only.'],
+[2,'Fail-open vs fail-closed','On failure, traffic passes (availability) vs is blocked (security).'],
+[2,'Jump server','Hardened host used as the controlled entry point to a secure zone.'],
+[2,'Screened subnet','Formerly DMZ: an isolated network for public-facing services.'],
+[2,'WAF','Web application firewall: layer 7 protection against XSS, SQLi and more.'],
+[2,'SASE','Secure Access Service Edge: cloud-delivered SD-WAN plus security (SWG, CASB, ZTNA).'],
+[2,'IaC','Infrastructure as code: define and deploy infrastructure from version-controlled templates.'],
+[2,'Air gap','Physical isolation with no network connection.'],
+[2,'Data states','At rest, in transit, in use.'],
+[2,'Data sovereignty','Data is subject to the laws of the country where it resides.'],
+[2,'Backup types','Full; incremental (changes since last backup); differential (changes since last full).'],
+[3,'IR process','Preparation, Detection, Analysis, Containment, Eradication, Recovery, Lessons learned.'],
+[3,'Order of volatility','CPU cache and registers, RAM, swap, disk, remote logs, backups.'],
+[3,'Chain of custody','Record of who handled evidence and when.'],
+[3,'Legal hold','Instruction to preserve data relevant to litigation.'],
+[3,'SIEM','Collects and correlates logs, generates alerts.'],
+[3,'SOAR','Automates response playbooks across tools.'],
+[3,'EDR / XDR','Endpoint detection and response; XDR extends it across network, cloud and email.'],
+[3,'SPF / DKIM / DMARC','Authorized senders / message signing / policy and reporting.'],
+[3,'MFA factors','Something you know, have, are; plus somewhere you are.'],
+[3,'SAML / OAuth / OIDC','Federated SSO with XML / delegated authorization / authentication layer on OAuth.'],
+[3,'Access control models','DAC (owner decides), MAC (labels), RBAC (roles), ABAC (attributes), rule-based.'],
+[3,'Least privilege','Grant only the access needed to do the job.'],
+[3,'CVE / CVSS','Vulnerability identifier / severity score from 0 to 10.'],
+[3,'False positive / negative','Alert with no real issue / real issue with no alert.'],
+[3,'DLP','Data loss prevention: detects and blocks sensitive data leaving.'],
+[3,'WPA3','Wi-Fi security using SAE, which resists offline dictionary attacks.'],
+[4,'SLE / ARO / ALE','SLE = asset value × exposure factor; ALE = SLE × ARO.'],
+[4,'Risk responses','Transfer, Accept (including exemption and exception), Avoid, Mitigate.'],
+[4,'Inherent vs residual risk','Risk before controls vs risk remaining after them.'],
+[4,'Risk appetite','The level of risk the organization will pursue for its goals.'],
+[4,'Risk register','List of risks with owners, ratings and treatment.'],
+[4,'BIA','Business impact analysis: identifies critical functions and recovery targets.'],
+[4,'SLA / MOU / MSA / NDA','Performance terms / informal intent / master terms / confidentiality.'],
+[4,'Data controller vs processor','Decides purpose and means vs processes on the controller\'s behalf.'],
+[4,'Pen test environments','Known (white box), partially known (gray), unknown (black box).'],
+[4,'Due diligence vs due care','Investigating before acting vs acting responsibly on an ongoing basis.'],
+[4,'Attestation','Formal statement, often from an auditor, that controls meet requirements.'],
+[4,'GDPR','EU privacy law: lawful basis, data subject rights, right to be forgotten.']
+];
+const A=[
+['AES','Advanced Encryption Standard','Symmetric block cipher used for bulk encryption'],
+['3DES','Triple Data Encryption Standard','Legacy symmetric cipher, now deprecated'],
+['RSA','Rivest Shamir Adleman','Asymmetric algorithm for encryption and signatures'],
+['ECC','Elliptic Curve Cryptography','Asymmetric crypto with small keys'],
+['ECDHE','Elliptic Curve Diffie-Hellman Ephemeral','Key exchange that provides forward secrecy'],
+['DH','Diffie-Hellman','Key exchange over an untrusted network'],
+['SHA','Secure Hash Algorithm','Hashing family, e.g. SHA-256'],
+['MD5','Message Digest 5','Legacy hash with known collisions'],
+['HMAC','Hash-based Message Authentication Code','Hash plus secret key for integrity and authenticity'],
+['PBKDF2','Password-Based Key Derivation Function 2','Key stretching for passwords'],
+['PFS','Perfect Forward Secrecy','Past sessions stay safe if a long-term key leaks'],
+['PKI','Public Key Infrastructure','System of CAs and certificates'],
+['CA','Certificate Authority','Issues and signs certificates'],
+['RA','Registration Authority','Verifies identity before a CA issues a certificate'],
+['CSR','Certificate Signing Request','Request sent to a CA for a certificate'],
+['CRL','Certificate Revocation List','List of revoked certificates'],
+['OCSP','Online Certificate Status Protocol','Real-time certificate status check'],
+['SAN','Subject Alternative Name','Certificate field listing extra host names'],
+['TPM','Trusted Platform Module','Chip that protects keys and boot integrity'],
+['HSM','Hardware Security Module','Appliance for key generation and storage'],
+['FDE','Full Disk Encryption','Encrypts an entire drive'],
+['SED','Self-Encrypting Drive','Drive with built-in hardware encryption'],
+['CIA','Confidentiality Integrity Availability','The core security triad'],
+['AAA','Authentication Authorization Accounting','Identity, rights and logging'],
+['MFA','Multifactor Authentication','Two or more different factor types'],
+['SSO','Single Sign-On','One login for many systems'],
+['SAML','Security Assertion Markup Language','XML-based federated SSO'],
+['OIDC','OpenID Connect','Authentication layer on top of OAuth 2.0'],
+['LDAP','Lightweight Directory Access Protocol','Directory queries; port 389, LDAPS 636'],
+['RADIUS','Remote Authentication Dial-In User Service','AAA protocol, often with 802.1X'],
+['TACACS+','Terminal Access Controller Access-Control System Plus','Cisco AAA protocol that encrypts the full payload'],
+['IAM','Identity and Access Management','Managing identities and permissions'],
+['PAM','Privileged Access Management','Controls and audits admin accounts'],
+['RBAC','Role-Based Access Control','Access by job role'],
+['ABAC','Attribute-Based Access Control','Access by attributes such as time or location'],
+['MAC','Mandatory Access Control','Access by labels and clearances (also: Media Access Control address)'],
+['DAC','Discretionary Access Control','The owner decides who gets access'],
+['ACL','Access Control List','Rules that permit or deny access'],
+['TOTP','Time-based One-Time Password','Code that changes every 30 seconds or so'],
+['HOTP','HMAC-based One-Time Password','Counter-based one-time code'],
+['FIDO','Fast IDentity Online','Phishing-resistant passwordless standard'],
+['SIEM','Security Information and Event Management','Log aggregation, correlation and alerts'],
+['SOAR','Security Orchestration Automation and Response','Automated response playbooks'],
+['EDR','Endpoint Detection and Response','Monitors and responds on endpoints'],
+['XDR','Extended Detection and Response','Detection across endpoint, network, cloud and email'],
+['UEBA','User and Entity Behavior Analytics','Detects abnormal user behavior'],
+['IDS','Intrusion Detection System','Monitors and alerts'],
+['IPS','Intrusion Prevention System','Inline; can block traffic'],
+['NGFW','Next-Generation Firewall','Application-aware firewall'],
+['WAF','Web Application Firewall','Layer 7 protection for web apps'],
+['UTM','Unified Threat Management','All-in-one security appliance'],
+['DLP','Data Loss Prevention','Stops sensitive data from leaving'],
+['FIM','File Integrity Monitoring','Detects changes to critical files'],
+['CASB','Cloud Access Security Broker','Visibility and control over cloud app use'],
+['SASE','Secure Access Service Edge','Cloud-delivered networking plus security'],
+['SWG','Secure Web Gateway','Filters web traffic'],
+['ZTNA','Zero Trust Network Access','Per-app access instead of full VPN'],
+['SD-WAN','Software-Defined Wide Area Network','Centrally managed WAN'],
+['SDN','Software-Defined Networking','Separates control and data planes'],
+['NAC','Network Access Control','Checks devices before network access'],
+['VPN','Virtual Private Network','Encrypted tunnel over an untrusted network'],
+['IPSec','Internet Protocol Security','Network-layer VPN protocol suite'],
+['TLS','Transport Layer Security','Encrypts data in transit'],
+['SSH','Secure Shell','Encrypted remote admin, port 22'],
+['SFTP','SSH File Transfer Protocol','Secure file transfer over SSH'],
+['DNSSEC','Domain Name System Security Extensions','Signs DNS records to prevent spoofing'],
+['SPF','Sender Policy Framework','Lists servers allowed to send mail for a domain'],
+['DKIM','DomainKeys Identified Mail','Digitally signs email'],
+['DMARC','Domain-based Message Authentication Reporting and Conformance','Email policy and reporting using SPF and DKIM'],
+['VLAN','Virtual Local Area Network','Logical network segment'],
+['NAT','Network Address Translation','Maps private IPs to public ones'],
+['DMZ','Demilitarized Zone','Old name for a screened subnet'],
+['WPA3','Wi-Fi Protected Access 3','Current Wi-Fi security using SAE'],
+['SAE','Simultaneous Authentication of Equals','WPA3 handshake that resists offline cracking'],
+['EAP','Extensible Authentication Protocol','Authentication framework for 802.1X'],
+['PEAP','Protected Extensible Authentication Protocol','EAP inside a TLS tunnel'],
+['WPS','Wi-Fi Protected Setup','Insecure PIN pairing feature; disable it'],
+['MDM','Mobile Device Management','Enforces policy on mobile devices'],
+['BYOD','Bring Your Own Device','Personal devices used for work'],
+['COPE','Corporate-Owned Personally Enabled','Company device allowed for personal use'],
+['CYOD','Choose Your Own Device','Employee picks from approved company devices'],
+['IoT','Internet of Things','Connected smart devices'],
+['ICS','Industrial Control System','Controls physical processes'],
+['SCADA','Supervisory Control and Data Acquisition','Large-scale industrial control'],
+['RTOS','Real-Time Operating System','OS for embedded, time-critical systems'],
+['IaaS','Infrastructure as a Service','Customer manages the OS and up'],
+['PaaS','Platform as a Service','Customer manages apps and data'],
+['SaaS','Software as a Service','Customer manages data and access'],
+['IaC','Infrastructure as Code','Infrastructure defined in templates'],
+['VDI','Virtual Desktop Infrastructure','Desktops hosted centrally'],
+['CVE','Common Vulnerabilities and Exposures','Public vulnerability identifier'],
+['CVSS','Common Vulnerability Scoring System','Severity score from 0 to 10'],
+['SCAP','Security Content Automation Protocol','Standards for automated compliance checks'],
+['APT','Advanced Persistent Threat','Stealthy, long-term, well-funded attacker'],
+['TTP','Tactics Techniques and Procedures','How an attacker operates'],
+['IoC','Indicator of Compromise','Evidence of a breach'],
+['OSINT','Open-Source Intelligence','Information from public sources'],
+['XSS','Cross-Site Scripting','Script injected into web pages'],
+['CSRF','Cross-Site Request Forgery','Forged requests from a logged-in browser'],
+['SQLi','Structured Query Language injection','Malicious SQL in input fields'],
+['DDoS','Distributed Denial of Service','Many sources flooding a target'],
+['RAT','Remote Access Trojan','Malware giving an attacker remote control'],
+['PUP','Potentially Unwanted Program','Bundled adware or junk software'],
+['BEC','Business Email Compromise','Fraud using a business email account'],
+['RTO','Recovery Time Objective','Max time to restore a service'],
+['RPO','Recovery Point Objective','Max acceptable data loss, in time'],
+['MTTR','Mean Time To Repair','Average repair time'],
+['MTBF','Mean Time Between Failures','Average time a system runs between failures'],
+['BIA','Business Impact Analysis','Identifies critical functions and impacts'],
+['BCP','Business Continuity Plan','Keeps the business running during disruption'],
+['DRP','Disaster Recovery Plan','Restores IT after a disaster'],
+['IRP','Incident Response Plan','How to handle security incidents'],
+['UPS','Uninterruptible Power Supply','Short-term battery power'],
+['SLE','Single Loss Expectancy','Asset value × exposure factor'],
+['ARO','Annualized Rate of Occurrence','Expected occurrences per year'],
+['ALE','Annualized Loss Expectancy','SLE × ARO'],
+['EF','Exposure Factor','Percentage of asset lost in one event'],
+['KRI','Key Risk Indicator','Metric warning of rising risk'],
+['SLA','Service Level Agreement','Guaranteed performance terms'],
+['MOU','Memorandum of Understanding','Informal statement of intent'],
+['MOA','Memorandum of Agreement','More formal than an MOU'],
+['MSA','Master Service Agreement','Umbrella contract terms'],
+['SOW','Statement of Work','Specific deliverables and timeline'],
+['NDA','Non-Disclosure Agreement','Confidentiality agreement'],
+['BPA','Business Partners Agreement','Terms between business partners'],
+['AUP','Acceptable Use Policy','Allowed use of company systems'],
+['PII','Personally Identifiable Information','Data that identifies a person'],
+['PHI','Protected Health Information','Health data covered by HIPAA'],
+['GDPR','General Data Protection Regulation','EU privacy law'],
+['HIPAA','Health Insurance Portability and Accountability Act','US health data law'],
+['PCI DSS','Payment Card Industry Data Security Standard','Rules for cardholder data'],
+['SOC','Security Operations Center','Team monitoring security (also: System and Organization Controls report)'],
+['NIST','National Institute of Standards and Technology','US standards body (CSF, SP 800 series)'],
+['ISO','International Organization for Standardization','Publishes ISO 27001 and related standards'],
+['RoE','Rules of Engagement','Pen test scope and permissions']
+];
+const KEY='secplus701v3',OLDKEY='secplus701v2';
+const INT=[1,3,7,14,30];
+let S={q:{},r:{},f:{},m:null};
+// Saved progress uses permanent IDs (question id, "c:term", "a:ACRONYM"), never list positions.
+const QID=Q.map(q=>q.id),CID=C.map(c=>'c:'+c[1]),AID=A.map(a=>'a:'+a[0]);
+const QIX=Object.fromEntries(QID.map((id,i)=>[id,i]));
+const SIX={};QID.forEach((id,i)=>SIX[id]='q'+i);CID.forEach((id,i)=>SIX[id]='c'+i);AID.forEach((id,i)=>SIX[id]='a'+i);
+const toS=k=>(k[0]==='q'?QID:k[0]==='c'?CID:AID)[+k.slice(1)];
+let keep={q:{},f:{},r:{}};
+try{
+  const v3=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(v3&&v3.v===3){
+    for(const p of ['q','f'])for(const id in v3[p]||{}){if(id in QIX)S[p][QIX[id]]=v3[p][id];else keep[p][id]=v3[p][id]}
+    for(const id in v3.r||{}){if(SIX[id])S.r[SIX[id]]=v3.r[id];else keep.r[id]=v3.r[id]}
+    S.m=v3.m||null;
+  }else{
+    const s=JSON.parse(localStorage.getItem(OLDKEY)||'null');   // one-time move from the position-based format
+    if(s&&s.q)S={q:s.q||{},r:s.r||{},f:s.f||{...s.q},m:s.m||null};
+  }
+}catch(e){}
+for(const k in S.f)if(!Q[k]||(S.f[k]!==0&&S.f[k]!==1))delete S.f[k];
+if(S.m&&!(Number.isFinite(S.m.sc)&&/^\d{4}-\d\d-\d\d$/.test(S.m.d)))S.m=null;
+function rec(i,ok){S.q[i]=ok?1:0;if(!(i in S.f))S.f[i]=ok?1:0}
+for(const k in S.r){const r=S.r[k];if(!r||!Number.isInteger(r.b)||r.b<0||r.b>4||!/^\d{4}-\d\d-\d\d$/.test(r.due))delete S.r[k]}
+const save=()=>{const o={v:3,q:{...keep.q},f:{...keep.f},r:{...keep.r},m:S.m};
+  for(const i in S.q)o.q[QID[i]]=S.q[i];for(const i in S.f)o.f[QID[i]]=S.f[i];for(const k in S.r)o.r[toS(k)]=S.r[k];
+  try{localStorage.setItem(KEY,JSON.stringify(o));localStorage.removeItem(OLDKEY)}catch(e){}};
+save();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const L='ABCD';
+const ds=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=()=>ds(new Date());
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return ds(d)};
+const ALL=[...Q.map((_,i)=>'q'+i),...C.map((_,i)=>'c'+i),...A.map((_,i)=>'a'+i)];
+const item=k=>{const i=+k.slice(1);if(k[0]==='a')return{lab:'Acronym · spell it out',t:A[i][0],d:`${A[i][1]}. ${A[i][2]}.`};const c=C[i];return{lab:`Domain ${c[0]+1} · flashcard`,t:c[1],d:c[2]}};
+const isDue=k=>S.r[k]&&S.r[k].due<=today();
+const dueList=()=>ALL.filter(isDue);
+const newList=()=>ALL.filter(k=>!S.r[k]);
+// Spaced repetition: right moves up a box (1,3,7,14,30 days), wrong goes back to box 1 (tomorrow).
+// Reviewing early (not due) records the result but does not promote.
+function grade(k,ok){
+  const r=S.r[k];let b;
+  if(!ok)b=0;else if(!r)b=0;else if(r.due<=today())b=Math.min(r.b+1,4);else b=r.b;
+  S.r[k]={b,due:(r&&ok&&r.due>today())?r.due:addDays(INT[b])};
+  if(k[0]==='q')rec(+k.slice(1),ok);
+  save();renderTop();return INT[b];
+}
+const when=n=>n===1?'tomorrow':`in ${n} days`;
+
+const scaleEl=$('scale');
+let sh='';
+for(let v=100;v<=900;v+=50){const p=(v-100)/8;sh+=`<div class="tick${v%200===100?' maj':''}" style="left:${p}%"></div>`;if(v%200===100)sh+=`<div class="tl" style="left:${p}%">${v}</div>`}
+sh+=`<div class="pass" style="left:${650/8}%"><span>Pass 750</span></div><div class="ptr" id="ptr" style="left:0%"></div>`;
+scaleEl.innerHTML=sh;
+
+function domStats(){return D.map((x,i)=>{const ids=Q.map((_,j)=>j).filter(j=>Q[j].d===i);const ans=ids.filter(j=>j in S.q);const ok=ans.filter(j=>S.q[j]===1).length;return{tot:ids.length,ans:ans.length,ok}})}
+function renderTop(){
+  const st=domStats();let w=0,fa=0,fo=0;
+  D.forEach((x,d)=>{const ids=Q.map((_,j)=>j).filter(j=>Q[j].d===d);const o=ids.filter(j=>S.f[j]===1).length;fa+=ids.filter(j=>j in S.f).length;fo+=o;w+=x.w/100*(o/ids.length)});
+  const score=Math.round(100+800*w);$('score').textContent=score;
+  $('ptr').style.left=((score-100)/8)+'%';
+  const ans=st.reduce((a,s)=>a+s.ans,0),ok=st.reduce((a,s)=>a+s.ok,0);
+  const md=S.m?new Date(S.m.d+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}):'';
+  $('readout').textContent=`Counts only your first answer to each question: ${fa} of ${Q.length} tried, ${fo} right first time. Unseen questions count as misses, and repeats can't raise it. ${S.m?`Latest mock exam: ${S.m.sc} (${S.m.ok} of ${S.m.n} right, ${md}). `:'Take a mock exam to see a second reading. '}Both are rough progress gauges; CompTIA doesn't publish its scaling, so neither predicts a pass.`;
+  $('doms').innerHTML=st.map((s,i)=>`<div class="dom"><span>${i+1}. ${esc(D[i].n)} <span class="mute small">${D[i].w}%</span></span><div class="bar"><i style="width:${s.ok/s.tot*100}%"></i></div><span class="num">${s.ok}/${s.tot}</span></div>`).join('');
+  const n=dueList().length;$('ttoday').textContent=n?`Today (${n})`:'Today';
+}
+
+// Tabs
+const TABS=['today','practice','cards','acro','dump','exam'];
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function showTab(t){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));TABS.forEach(id=>$(id).hidden=id!==t);if(t==='today'&&!sess)todayHome()}
+tabs.forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.t);try{history.replaceState(null,'','#'+b.dataset.t)}catch(e){}}));
+
+// Shared question renderer with an elaboration step before the explanation
+function qHTML(i,ord,ctx){const q=Q[i];return`<div class="qd">Domain ${q.d+1} · ${esc(D[q.d].n)}</div><div class="q">${esc(q.q)}</div><div class="opts">${ord.map((o,k)=>`<button class="opt" data-o="${o}" data-c="${ctx}"><b>${L[k]}</b><span>${esc(q.o[o])}</span></button>`).join('')}</div><div id="${ctx}fb"></div>`}
+function answerQ(root,i,o,ctx,nextLabel){
+  const q=Q[i],ok=o===q.a;
+  root.querySelectorAll('.opt').forEach(x=>{const v=+x.dataset.o;x.disabled=true;if(v===q.a)x.classList.add('ok');else if(v===o)x.classList.add('no')});
+  let sched;if(ok&&ctx!=='t'&&!S.r['q'+i]){rec(i,true);save();renderTop();sched='Not added to your review schedule.'}else sched=`Next review ${when(grade('q'+i,ok))}.`;
+  $(ctx+'fb').innerHTML=`<div class="fb"><strong style="color:var(--${ok?'ok':'bad'})">${ok?'Correct.':'Not quite.'}</strong> The answer is <strong>${esc(q.o[q.a])}</strong>. ${sched}</div>
+  <div class="why" id="${ctx}why"><label class="lbl" for="${ctx}ta" style="margin-top:0">Before reading the explanation: why is that the answer, and when would a different option be right? <span class="mute">(optional)</span></label><textarea id="${ctx}ta" placeholder="Explain it in your own words…"></textarea><div class="row"><button id="${ctx}show" class="go">Show explanation</button></div></div>`;
+  $(ctx+'show').onclick=()=>{$(ctx+'why').insertAdjacentHTML('beforeend',`<div class="fb"><strong>Explanation.</strong> ${esc(q.e)}</div><div class="row"><button class="go" id="${ctx}next">${nextLabel}</button></div>`);$(ctx+'show').remove();$(ctx+'next').focus()};
+  $(ctx+'show').focus({preventScroll:true});
+}
+
+// Today: spaced review session
+let sess=null;
+function todayHome(){
+  sess=null;const due=dueList().length,nw=newList().length;
+  const box=[0,0,0,0,0];let unseen=0;ALL.forEach(k=>S.r[k]?box[S.r[k].b]++:unseen++);
+  const cols=[unseen,...box],mx=Math.max(1,...cols);
+  $('tbox').innerHTML=`<div class="stats3"><div><div class="big">${due}</div><div class="mute small">due today</div></div><div><div class="big">${nw}</div><div class="mute small">not started</div></div><div><div class="big">${box[4]}</div><div class="mute small">at the 30-day stage</div></div></div>
+  <div class="row" style="margin-top:0">${due?`<button class="go" id="tgo">Review ${Math.min(due,50)} due item${due>1?'s':''}</button>`:''}${nw?`<button${due?'':' class="go"'} id="tnew">Learn ${Math.min(10,nw)} new</button>`:''}</div>
+  ${!due&&!nw?'<p>Everything is scheduled. Come back tomorrow, or practise freely in the other tabs.</p>':''}
+  ${!due&&nw?'<p class="mute">Nothing due right now. Start a few new items; each one comes back tomorrow, then at 3, 7, 14 and 30 days while you keep getting it right.</p>':''}
+  <div class="lbl">Where your items are</div><div class="boxes">${cols.map(v=>`<div style="height:${v/mx*100}%" title="${v}"></div>`).join('')}</div><div class="boxl"><span>New ${unseen}</span>${box.map((v,b)=>`<span>${INT[b]}d ${v}</span>`).join('')}</div>
+  <p class="mute small" style="margin-top:20px">How this works: short daily sessions mix questions and cards from every domain (spaced, interleaved retrieval). You recall before you see answers, and explain why before you read explanations. Fifteen minutes most days beats one long cram.</p>`;
+  if($('tgo'))$('tgo').onclick=()=>startSess(shuffle(dueList()).slice(0,50));
+  if($('tnew'))$('tnew').onclick=()=>startSess(shuffle(newList()).slice(0,10));
+}
+function startSess(list){sess={list,i:0,ok:0,n:list.length,re:new Set()};drawSess()}
+const requeue=k=>{if(!sess.re.has(k)){sess.re.add(k);sess.list.push(k)}};
+function drawSess(){
+  if(sess.i>=sess.list.length){const n=sess.n,ok=sess.ok;sess=null;$('tbox').innerHTML=`<h2 style="font-size:32px">Session done</h2><p>${ok} of ${n} recalled correctly. Misses were asked again at the end and come back tomorrow.</p><div class="row"><button class="go" id="thome">Back to today</button></div>`;$('thome').onclick=todayHome;return}
+  const k=sess.list[sess.i],head=`<div class="bar2"><span class="mute small">${sess.i<sess.n?`Item ${sess.i+1} of ${sess.n}`:'Second try on a miss'}</span><button id="tquit">End session</button></div>`;
+  if(k[0]==='q'){const i=+k.slice(1);$('tbox').innerHTML=head+qHTML(i,shuffle([0,1,2,3]),'t')}
+  else{const c=item(k);$('tbox').innerHTML=head+`<div class="qd">${esc(c.lab)}</div><div class="q">${esc(c.t)}</div><label class="lbl" for="trc">Recall it first: write or say what it means.</label><textarea id="trc" placeholder="From memory, even if incomplete…"></textarea><div class="row"><button class="go" id="treveal">Show answer</button></div><div id="tans"></div>`}
+}
+$('tbox').addEventListener('click',e=>{
+  if(!sess)return;const t=e.target.closest('button');if(!t)return;const k=sess.list[sess.i];
+  if(t.id==='tquit'){todayHome();return}
+  if(t.classList.contains('opt')&&!t.disabled){const ok=+t.dataset.o===Q[+k.slice(1)].a;if(ok&&sess.i<sess.n)sess.ok++;if(!ok)requeue(k);answerQ($('tbox'),+k.slice(1),+t.dataset.o,'t','Next');return}
+  if(t.id==='tnext'||t.id==='tnext2'){sess.i++;drawSess();return}
+  if(t.id==='treveal'){const c=item(k);t.remove();$('tans').innerHTML=`<div class="fb">${esc(c.d)}</div><div class="lbl">Compare with what you recalled. Did you get it?</div><div class="grade"><button data-g="0">Missed it</button><button class="go" data-g="1">Got it</button></div>`;return}
+  if(t.dataset.g){const ok=t.dataset.g==='1';if(ok&&sess.i<sess.n)sess.ok++;if(!ok)requeue(k);const d=sess.i<sess.n?grade(k,ok):null;$('tans').innerHTML=`<div class="fb">${d===null?'Repeat attempt; schedule unchanged.':`Next review ${when(d)}.`}${!ok&&sess.i<sess.n?' It will come up again at the end of this session.':''}</div><div class="row"><button class="go" id="tnext2">Next</button></div>`;$('tnext2').focus()}
+});
+
+// Practice (interleaved by default)
+const pf=$('pf');
+pf.innerHTML=`<option value="all">All domains, mixed</option><option value="new">Unanswered</option><option value="miss">My misses</option>`+D.map((x,i)=>`<option value="${i}">${i+1}. ${esc(x.n)}</option>`).join('');
+let cur=-1,done=false;
+function pool(){const f=pf.value;let ids=Q.map((_,i)=>i);if(f==='miss')return ids.filter(i=>S.q[i]===0);if(f==='new')return ids.filter(i=>!(i in S.q));if(f!=='all')ids=ids.filter(i=>Q[i].d===+f);return ids}
+function nextQ(){
+  const p=pool();$('pcount').textContent=`${p.length} in this set`;
+  if(!p.length){$('pq').innerHTML=`<div class="empty"><h2 style="font-size:24px">Nothing here yet</h2><p class="mute">${pf.value==='miss'?'No misses to review. Nice work.':'You have answered every question in this set.'}</p><button class="go" id="pall">Practice all domains</button></div>`;$('pall').onclick=()=>{pf.value='all';nextQ()};return}
+  let i=p[Math.floor(Math.random()*p.length)];if(p.length>1)while(i===cur)i=p[Math.floor(Math.random()*p.length)];
+  cur=i;done=false;$('pq').innerHTML=qHTML(i,shuffle([0,1,2,3]),'p');
+}
+$('pq').addEventListener('click',e=>{
+  const b=e.target.closest('.opt');
+  if(b&&!done){done=true;answerQ($('pq'),cur,+b.dataset.o,'p','Next question');return}
+  if(e.target.id==='pnext')nextQ();
+});
+pf.addEventListener('change',()=>{cur=-1;nextQ()});
+
+// Flashcards
+const cf=$('cf');
+cf.innerHTML=`<option value="all">All cards</option><option value="learn">Still learning</option>`+D.map((x,i)=>`<option value="${i}">${i+1}. ${esc(x.n)}</option>`).join('');
+let deck=[],ci=0,flip=false;
+const learning=i=>{const r=S.r['c'+i];return !r||r.b<2};
+function buildDeck(sh){const f=cf.value;deck=C.map((_,i)=>i).filter(i=>f==='all'||(f==='learn'?learning(i):C[i][0]===+f));if(sh)deck=shuffle(deck);ci=0;flip=false;drawCard()}
+function drawCard(){
+  const solid=C.filter((_,i)=>!learning(i)).length;
+  if(!deck.length){$('cbox').innerHTML=`<div class="fc"><div><div class="t">All caught up</div><p class="mute">No cards in this set are still being learned.</p></div></div>`;$('ccount').textContent=`${solid} of ${C.length} past the 3-day stage`;return}
+  if(ci>=deck.length)ci=0;
+  const i=deck[ci],c=C[i],r=S.r['c'+i];
+  $('cbox').innerHTML=`<button class="fc${flip?' back':''}" id="fcard" aria-label="Flip card">${flip?`<div><div class="qd">${esc(c[1])}</div><div class="d">${esc(c[2])}</div></div>`:`<div><div class="qd">Domain ${c[0]+1}</div><div class="t">${esc(c[1])}</div><div class="mute small">${r?`Review ${r.due<=today()?'due now':'on '+esc(r.due)}`:'New'}</div></div>`}</button>`;
+  $('cgot').disabled=$('cmiss').disabled=!flip;
+  $('ccount').textContent=`Card ${ci+1} of ${deck.length} · ${solid} of ${C.length} past the 3-day stage`;
+}
+const mv=d=>{if(!deck.length)return;ci=(ci+d+deck.length)%deck.length;flip=false;drawCard()};
+$('cbox').addEventListener('click',e=>{if(e.target.closest('#fcard')){flip=!flip;drawCard();$('fcard').focus()}});
+$('cprev').onclick=()=>mv(-1);$('cnext').onclick=()=>mv(1);
+$('cshuf').onclick=()=>buildDeck(true);
+const cgrade=ok=>{if(!deck.length||!flip)return;const i=deck[ci];grade('c'+i,ok);if(cf.value==='learn'&&!learning(i)){deck.splice(ci,1);flip=false;drawCard()}else mv(1)};
+$('cgot').onclick=()=>cgrade(true);$('cmiss').onclick=()=>cgrade(false);
+cf.addEventListener('change',()=>buildDeck(false));
+document.addEventListener('keydown',e=>{if($('cards').hidden||/SELECT|INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight')mv(1);else if(e.key==='ArrowLeft')mv(-1);else if(e.key===' '&&e.target.id!=='fcard'&&e.target.tagName!=='BUTTON'){e.preventDefault();flip=!flip;drawCard()}});
+
+// Acronym drill
+const af=$('af'),am=$('am');let ai=-1,adone=false,aord=[],aprev=null;
+const STOP=new Set(['of','and','the','a','an','as','for','to','on','in','with']);
+const ALT={MFA:['multi factor authentication'],SFTP:['secure file transfer protocol'],HMAC:['hashed message authentication code'],
+  MTTR:['mean time to recover','mean time to recovery'],BCP:['business continuity planning'],SQLi:['sql injection'],
+  '3DES':['triple des'],IPSec:['ip security'],'SD-WAN':['software defined wan'],WPA3:['wifi protected access 3'],
+  PII:['personally identifiable info'],RA:['recovery agent'],SOC:['system and organization controls'],MAC:['media access control','message authentication code'],
+  SAN:['storage area network'],'TACACS+':['terminal access controller access control system']};
+const stem=w=>w.length>3&&w.endsWith('s')?w.slice(0,-1):w.replace(/our$/,'or');
+const norm=(s,j)=>s.toLowerCase().replace(/-/g,j?'':' ').replace(/[^a-z0-9+ ]/g,' ').replace(/\s+/g,' ').trim();
+const words=(s,j)=>norm(s,j).split(' ').filter(w=>w&&!STOP.has(w)).map(stem);
+const FILLER=new Set(['algorithm']);
+const match=(u,need)=>{const have=new Set(u);return need.every(w=>have.has(w))&&u.filter(w=>!need.includes(w)&&!FILLER.has(w)).length===0};
+const typedOk=(inp,ans,acr)=>{if(!norm(inp,0))return false;return[ans,...(ALT[acr]||[])].some(a=>[0,1].some(ja=>[0,1].some(ju=>match(words(inp,ju),words(a,ja)))))};
+const aLearning=i=>{const r=S.r['a'+i];return !r||r.b<2};
+function nextA(){
+  const p=A.map((_,i)=>i).filter(i=>af.value==='all'||aLearning(i));
+  const solid=A.filter((_,i)=>!aLearning(i)).length;$('acount').textContent=`${solid} of ${A.length} past the 3-day stage`;
+  if(!p.length){$('abox').innerHTML='<div class="empty"><h2 style="font-size:24px">All caught up</h2><p class="mute">No acronyms left in this set.</p></div>';return}
+  let i=p[Math.floor(Math.random()*p.length)];if(p.length>1)while(i===ai)i=p[Math.floor(Math.random()*p.length)];
+  ai=i;adone=false;const a=A[i];
+  if(am.value==='type'){$('abox').innerHTML=`<div class="qd">Spell it out</div><div class="big" style="margin:8px 0 6px">${esc(a[0])}</div><form id="aform"><label class="lbl" for="ain">What does it stand for?</label><input id="ain" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%;min-height:48px;font:16px Geist,system-ui,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:0 12px"><div class="row"><button class="go" type="submit">Check</button><button type="button" id="askip">Show me</button></div></form><div id="afb"></div>`;$('ain').focus()}
+  else{const others=shuffle(A.map((_,j)=>j).filter(j=>j!==i)).slice(0,3);aord=shuffle([i,...others]);
+    $('abox').innerHTML=`<div class="qd">Pick the expansion</div><div class="big" style="margin:8px 0 18px">${esc(a[0])}</div><div class="opts">${aord.map((j,k)=>`<button class="opt" data-j="${j}"><b>${L[k]}</b><span>${esc(A[j][1])}</span></button>`).join('')}</div><div id="afb"></div>`}
+}
+function aResult(ok,typed){
+  adone=true;const a=A[ai],k='a'+ai;aprev=S.r[k]?{...S.r[k]}:null;const d=grade(k,ok);
+  $('afb').innerHTML=`<div class="fb"><strong style="color:var(--${ok?'ok':'bad'})">${ok?'Correct.':'Not quite.'}</strong> <strong>${esc(a[0])}</strong> = ${esc(a[1])}. <span class="mute">${esc(a[2])}.</span> Next review ${when(d)}.</div><div class="row">${!ok&&typed?'<button id="aover">I was right, count it</button>':''}<button class="go" id="anext">Next acronym</button></div>`;
+  $('anext').focus();
+}
+$('abox').addEventListener('submit',e=>{e.preventDefault();if(adone)return;const v=$('ain').value;aResult(typedOk(v,A[ai][1],A[ai][0]),v.trim()!=='')});
+$('abox').addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.id==='askip'&&!adone)aResult(false,false);
+  else if(t.dataset.j&&!adone){const j=+t.dataset.j;$('abox').querySelectorAll('.opt').forEach(x=>{x.disabled=true;const v=+x.dataset.j;if(v===ai)x.classList.add('ok');else if(v===j)x.classList.add('no')});aResult(j===ai,false)}
+  else if(t.id==='aover'){const k='a'+ai;if(aprev)S.r[k]=aprev;else delete S.r[k];const d=grade(k,true);$('afb').querySelector('.fb').insertAdjacentHTML('beforeend',` <strong>Counted as correct; next review ${when(d)}.</strong>`);t.remove()}
+  else if(t.id==='anext')nextA();
+});
+af.addEventListener('change',nextA);am.addEventListener('change',nextA);
+
+// Brain dump: free recall, then check against key terms
+function dumpHome(){
+  $('dbox').innerHTML=`<h2 style="font-size:28px">Brain dump</h2><p>Pick a domain, then write down everything you remember about it, with no notes. Afterwards you'll check your list against the key terms and send anything you missed into review.</p>
+  <select id="dd" aria-label="Domain">${D.map((x,i)=>`<option value="${i}">${i+1}. ${esc(x.n)}</option>`).join('')}</select>
+  <label class="lbl" for="dta">Everything you remember</label><textarea id="dta" style="min-height:200px" placeholder="Terms, definitions, examples, how things connect…"></textarea>
+  <div class="row"><button class="go" id="dchk">Check what I missed</button></div><div id="dres"></div>`;
+  try{const v=sessionStorage.getItem('sp-dump');if(v)$('dta').value=v}catch(e){}
+  $('dta').addEventListener('input',()=>{try{sessionStorage.setItem('sp-dump',$('dta').value)}catch(e){}});
+}
+$('dbox').addEventListener('click',e=>{
+  const t=e.target;
+  if(t.id==='dchk'){const d=+$('dd').value,txt=$('dta').value.toLowerCase();
+    const items=C.map((c,i)=>i).filter(i=>C[i][0]===d);
+    $('dres').innerHTML=`<div class="lbl">Tick each term you covered. Terms named in your text are pre-ticked; check you actually explained them.</div>${items.map(i=>{const keys=C[i][1].toLowerCase().split(/\s*(?:\/|\bvs\b|\()\s*/).map(x=>x.replace(/[)]/g,'').trim()).filter(x=>x.length>1);const re=k=>new RegExp('(^|[^a-z0-9])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/[- ]/g,'[- ]?')+'s?(?![a-z0-9])');const hit=keys.some(k=>re(k).test(txt)||(k.split(' ')[0].length>2&&re(k.split(' ')[0]).test(txt)));return`<label class="chk"><input type="checkbox" data-i="${i}"${hit?' checked':''}><span><strong>${esc(C[i][1])}</strong><br><span class="mute small">${esc(C[i][2])}</span></span></label>`}).join('')}<div class="row"><button class="go" id="dsend">Send unticked terms to review (resets their schedule)</button></div>`;
+    $('dres').scrollIntoView?.({block:'start',behavior:'smooth'})}
+  if(t.id==='dsend'){const miss=[...$('dres').querySelectorAll('input:not(:checked)')].map(x=>+x.dataset.i);
+    miss.forEach(i=>{S.r['c'+i]={b:0,due:today()}});save();renderTop();
+    try{sessionStorage.removeItem('sp-dump')}catch(e){}
+    $('dres').innerHTML=`<div class="fb">${miss.length?`${miss.length} term${miss.length>1?'s are':' is'} now due in Today's review.`:'You covered every term. Excellent recall.'}</div><div class="row"><button id="dagain">Another brain dump</button></div>`}
+  if(t.id==='dagain')dumpHome();
+});
+
+// Mock exam
+let ex=null,tick=null;const EXN=90,EXK='sp-exam';
+const remap=(o,f)=>Object.fromEntries(Object.entries(o||{}).map(([k,v])=>[f(k),v]));
+const saveEx=()=>{try{ex?localStorage.setItem(EXK,JSON.stringify({...ex,ids:ex.ids.map(i=>QID[i]),ord:remap(ex.ord,i=>QID[i]),ans:remap(ex.ans,i=>QID[i]),flag:remap(ex.flag,i=>QID[i])})):localStorage.removeItem(EXK)}catch(e){}};
+const lockTabs=on=>tabs.forEach(b=>{if(b.dataset.t!=='exam')b.disabled=on});
+const runTimer=()=>{clearInterval(tick);tick=setInterval(()=>{if(!ex)return;const t=updTimer();if(t<=0)finish()},1000)};
+function examIntro(){
+  clearInterval(tick);ex=null;
+  try{const v=JSON.parse(localStorage.getItem(EXK)||'null');if(v&&Array.isArray(v.ids)&&v.ids.every(id=>id in QIX)){const f=id=>QIX[id];ex={...v,ids:v.ids.map(f),ord:remap(v.ord,f),ans:remap(v.ans,f),flag:remap(v.flag,f)};ex.flag=ex.flag||{};ex.confirm=false;lockTabs(true);showTab('exam');if(ex.end<=Date.now()){finish();return}runTimer();drawExam();return}}catch(e){}
+  $('ebox').innerHTML=`<h2 style="font-size:32px">Timed mock exam</h2><p>${EXN} questions drawn from the ${Q.length}-question bank, split by the official domain weights, with ${EXN} minutes on the clock, matching the real exam's limits (up to 90 questions in 90 minutes). No feedback until you submit. Move between questions, change answers and flag ones to revisit. Your exam survives a page reload.</p><p class="mute small">The real exam also has performance-based questions; this mock covers multiple choice only. Passing is 750 on a 100 to 900 scale; the score shown here is only a rough mapping of your % correct. Wrong and unanswered questions go into tomorrow's review. Other tabs are locked during the exam.</p><div class="row"><button class="go" id="estart">Start exam</button></div>`;
+  $('estart').onclick=startExam;
+}
+function startExam(){
+  let ids=[];D.forEach((x,d)=>{ids=ids.concat(shuffle(Q.map((_,i)=>i).filter(i=>Q[i].d===d)).slice(0,Math.round(EXN*x.w/100)))});
+  ex={ids:shuffle(ids),ord:{},ans:{},flag:{},i:0,end:Date.now()+ids.length*60000,confirm:false};
+  ex.ids.forEach(i=>ex.ord[i]=shuffle([0,1,2,3]));
+  lockTabs(true);saveEx();runTimer();drawExam();
+}
+function updTimer(){const t=Math.max(0,ex.end-Date.now());const el=$('etime');if(el){const m=Math.floor(t/60000),s=Math.floor(t/1000)%60;el.textContent=`${m}:${String(s).padStart(2,'0')}`;el.classList.toggle('low',t<300000)}return t}
+function drawExam(){
+  const i=ex.ids[ex.i],q=Q[i],n=ex.ids.length,cnt=Object.keys(ex.ans).length;
+  $('ebox').innerHTML=`<div class="bar2"><span class="timer" id="etime"></span><span class="mute small">Question ${ex.i+1} of ${n} · ${cnt} answered${Object.keys(ex.flag).length?` · ${Object.keys(ex.flag).length} flagged`:''}</span></div>
+  <div class="qd">Domain ${q.d+1}</div><div class="q">${esc(q.q)}</div>
+  <div class="opts">${ex.ord[i].map((o,k)=>`<button class="opt${ex.ans[i]===o?' sel':''}" data-o="${o}"><b>${L[k]}</b><span>${esc(q.o[o])}</span></button>`).join('')}</div>
+  <div class="row"><button id="eprev"${ex.i?'':' disabled'}>Previous</button><button id="enext"${ex.i<n-1?'':' disabled'}>Next</button><button id="eflag" aria-pressed="${!!ex.flag[i]}">${ex.flag[i]?'Unflag':'Flag'}</button>${ex.confirm?`<span style="align-self:center">${n-cnt?`${n-cnt} unanswered. `:''}${Object.keys(ex.flag).length?`${Object.keys(ex.flag).length} flagged. `:''}Submit now?</span><button class="go" id="eyes">Yes, submit</button><button id="eno">Keep going</button>`:`<button class="go" id="esub">Submit exam</button>`}</div>
+  <div class="dots">${ex.ids.map((id,k)=>`<button data-k="${k}" class="${id in ex.ans?'a':''}${k===ex.i?' cur':''}${ex.flag[id]?' f':''}" aria-label="Go to question ${k+1}${ex.flag[id]?', flagged':''}">${k+1}</button>`).join('')}</div>`;
+  updTimer();
+}
+$('ebox').addEventListener('click',e=>{
+  if(!ex)return;const t=e.target.closest('button');if(!t)return;
+  if(t.id==='eyes'){finish();return}
+  if(t.classList.contains('opt'))ex.ans[ex.ids[ex.i]]=+t.dataset.o;
+  else if(t.id==='eprev')ex.i--;else if(t.id==='enext')ex.i++;
+  else if(t.id==='eflag'){const id=ex.ids[ex.i];if(ex.flag[id])delete ex.flag[id];else ex.flag[id]=1}
+  else if(t.dataset.k)ex.i=+t.dataset.k;
+  else if(t.id==='esub')ex.confirm=true;else if(t.id==='eno')ex.confirm=false;
+  else return;
+  saveEx();drawExam();
+});
+function finish(){
+  clearInterval(tick);const e=ex;ex=null;saveEx();lockTabs(false);
+  const per=D.map(()=>({ok:0,tot:0}));let w=0;
+  e.ids.forEach(i=>{const ok=e.ans[i]===Q[i].a;per[Q[i].d].tot++;if(ok)per[Q[i].d].ok++;const k='q'+i,had=i in S.f;if(!ok)grade(k,false);else if(S.r[k])grade(k,true);else{rec(i,true);save()}if(!(i in e.ans)&&!had)delete S.f[i]});
+  per.forEach((p,d)=>w+=D[d].w/100*(p.tot?p.ok/p.tot:0));
+  const sc=Math.round(100+800*w),ok=per.reduce((a,p)=>a+p.ok,0);S.m={sc,d:today(),ok,n:e.ids.length};save();renderTop();
+  const wrong=e.ids.filter(i=>e.ans[i]!==Q[i].a);
+  $('ebox').innerHTML=`<div class="mute">Mock exam result</div><div class="res" style="color:var(--${sc>=750?'ok':'bad'})">${sc}</div><p>${sc>=750?'Above 750 on this rough scale.':'Below 750 on this rough scale.'} ${ok} of ${e.ids.length} correct, weighted by domain. Questions you've practised before make this read high. Wrong and unanswered questions are due for review tomorrow.</p>
+  <div class="doms" style="margin:18px 0">${per.map((p,d)=>`<div class="dom"><span>${d+1}. ${esc(D[d].n)}</span><div class="bar"><i style="width:${p.ok/p.tot*100}%"></i></div><span class="num">${p.ok}/${p.tot}</span></div>`).join('')}</div>
+  <div class="row"><button class="go" id="eagain">Take it again</button></div>
+  ${wrong.length?`<h2 style="font-size:24px;margin-top:28px">Review your misses</h2>`+wrong.map(i=>{const q=Q[i];return`<div class="rv"><div class="qd">Domain ${q.d+1}</div><strong>${esc(q.q)}</strong><div class="small" style="margin-top:6px">${i in e.ans?`Your answer: <span style="color:var(--bad)">${esc(q.o[e.ans[i]])}</span><br>`:'Not answered<br>'}Correct: <span style="color:var(--ok)">${esc(q.o[q.a])}</span></div><p class="mute small" style="margin:6px 0 0">${esc(q.e)}</p></div>`}).join(''):''}`;
+  $('eagain').onclick=startExam;
+}
+
+// Reset
+$('rst').addEventListener('click',e=>{
+  if(e.target.id==='reset')$('rst').innerHTML=`<span class="small">Erase all saved answers and review schedule?</span> <button id="ry">Erase</button> <button id="rn">Cancel</button>`;
+  else if(e.target.id==='ry'){S={q:{},r:{},f:{},m:null};keep={q:{},f:{},r:{}};save();renderTop();buildDeck(false);nextQ();nextA();todayHome();$('rst').innerHTML='<button id="reset">Reset progress</button>'}
+  else if(e.target.id==='rn')$('rst').innerHTML='<button id="reset">Reset progress</button>';
+});
+
+// ---- Versioning and in-app updates ----
+const APP_VERSION='1.4.0';
+const CHANGES=[
+['1.4.0','Dec 4, 2026',['Install it on your phone\'s home screen and study offline','In-app update notices, plus this What\'s new list','Progress is saved with permanent IDs, so adding questions later never mixes up your history','Answer options rebalanced so the longest option is rarely the right one']],
+['1.3.0','Dec 4, 2026',['Headline score now counts only your first answer to each question, so repeats can\'t inflate it','Latest mock exam score shown under the gauge']],
+['1.2.0','Dec 4, 2026',['Fixes from an independent review: smarter acronym checking, no keyboard pop-up after answers, a review queue that no longer floods','Mock exam survives reloads, lets you flag questions and locks the other tabs','Better contrast and phone layout; works on older iPhones']],
+['1.1.0','Dec 4, 2026',['Question bank doubled to 133','Acronym drills: type it or pick it','90-question mock exam weighted like the real one']],
+['1.0.0','Dec 4, 2026',['Daily spaced review, practice questions, flashcards, brain dump and a timed mock exam']]];
+const newer=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false};
+$('ver').textContent=APP_VERSION;
+function whatsNew(since){
+  const list=CHANGES.filter(c=>!since||newer(c[0],since));
+  $('wnbody').innerHTML=list.map(c=>`<h3>Version ${esc(c[0])} <span class="mute small">${esc(c[1])}</span></h3><ul>${c[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('');
+  $('wnov').hidden=false;$('wnclose').focus();
+}
+$('wn').onclick=()=>whatsNew(null);
+$('wnclose').onclick=()=>{$('wnov').hidden=true};
+$('wnov').addEventListener('click',e=>{if(e.target.id==='wnov')$('wnov').hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('wnov').hidden=true});
+try{const seen=localStorage.getItem('sp-ver');if(seen&&newer(APP_VERSION,seen))setTimeout(()=>whatsNew(seen),400);localStorage.setItem('sp-ver',APP_VERSION)}catch(e){}
+let swReg=null,dismissed='';
+try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js?v='+APP_VERSION).then(r=>{swReg=r}).catch(()=>{})}catch(e){}
+async function checkUpdate(){
+  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=await r.json();
+    if(v&&typeof v.version==='string'&&newer(v.version,APP_VERSION)&&v.version!==dismissed){$('updtxt').textContent=`Version ${v.version} is available.`;$('upd').hidden=false;$('upd').dataset.v=v.version}}catch(e){}
+}
+$('updlater').onclick=()=>{dismissed=$('upd').dataset.v||'';$('upd').hidden=true};
+$('updgo').onclick=async()=>{$('updgo').disabled=true;$('updtxt').textContent='Updating…';
+  try{if(swReg){await swReg.update();const w=swReg.waiting||swReg.installing;if(w)w.postMessage('skip')}}catch(e){}
+  setTimeout(()=>location.reload(),600)};
+setTimeout(checkUpdate,2000);setInterval(checkUpdate,30*60000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
+if(matchMedia('(max-width:600px)').matches)$('ddet').open=false;
+renderTop();nextQ();buildDeck(false);nextA();dumpHome();todayHome();examIntro();
+let lastDay=today();setInterval(()=>{if(today()!==lastDay){lastDay=today();renderTop();if(!sess&&!$('today').hidden)todayHome()}},60000);
+const h0=location.hash.slice(1);if(TABS.includes(h0)&&!ex)showTab(h0);
+}
+</script>
+</body></html>
