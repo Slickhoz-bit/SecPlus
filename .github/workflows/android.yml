@@ -1,0 +1,85 @@
+name: Build Android app
+
+# Builds a signed APK on every push to main that touches the app.
+# When android/version.properties has a new versionName, it publishes a
+# GitHub Release (tag v<versionName>) with the APK attached. Installed apps
+# check that release and offer the update in-app.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'android/**'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check signing key secret
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KS" ]; then
+            echo "::error::Add the repository secret ANDROID_KEYSTORE_B64 (Settings > Secrets and variables > Actions). Without it the APK can't be signed and updates won't install."
+            exit 1
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Bundle the web app into the APK
+        run: |
+          mkdir -p android/app/src/main/assets/www
+          cp index.html icon-192.png icon-512.png manifest.webmanifest android/app/src/main/assets/www/
+
+      - name: Read version
+        id: v
+        run: |
+          name=$(grep '^versionName=' android/version.properties | cut -d= -f2 | tr -d '[:space:]')
+          code=$(grep '^versionCode=' android/version.properties | cut -d= -f2 | tr -d '[:space:]')
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          web=$(grep -o "APP_VERSION='[^']*'" index.html | head -1 | cut -d"'" -f2)
+          if [ "$web" != "$name" ]; then echo "::warning::index.html APP_VERSION ($web) differs from versionName ($name)"; fi
+
+      - name: Build signed APK
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          SPT_KEYSTORE_PASSWORD: secplus-trainer
+        run: |
+          echo "$KS" | base64 -d > "$RUNNER_TEMP/release.p12"
+          export SPT_KEYSTORE="$RUNNER_TEMP/release.p12"
+          cd android
+          gradle --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/SecPlusTrainer-${{ steps.v.outputs.name }}.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SecPlusTrainer-${{ steps.v.outputs.name }}
+          path: SecPlusTrainer-*.apk
+
+      - name: Publish release (only for a new version)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v${{ steps.v.outputs.name }}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists; skipping. Bump android/version.properties to publish an update."
+            exit 0
+          fi
+          notes="android/release-notes.md"
+          gh release create "$tag" SecPlusTrainer-*.apk --title "Sec+ Trainer ${{ steps.v.outputs.name }}" --notes-file "$notes" --latest

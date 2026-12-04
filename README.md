@@ -2,7 +2,8 @@
 
 A phone-first study app for the CompTIA Security+ **SY0-701** exam. It's built around three learning techniques that research supports: retrieval practice, spaced repetition and elaborative interrogation (asking why an answer is right).
 
-**Use it:** https://slickhoz-bit.github.io/secplus-trainer/
+**Android app:** [download the latest release](https://github.com/Slickhoz-bit/secplus-trainer/releases/latest)  
+**Web version:** https://slickhoz-bit.github.io/secplus-trainer/
 
 ## What's in it
 
@@ -15,19 +16,27 @@ A phone-first study app for the CompTIA Security+ **SY0-701** exam. It's built a
 
 Progress is stored in your browser on this device only. Questions are original practice items, not real exam content.
 
-## Install on your phone
+## Android app
 
-- **Android (Chrome):** open the link, tap ⋮, then **Install app** or **Add to Home screen**.
-- **iPhone (Safari):** open the link, tap Share, then **Add to Home Screen**.
+Download the latest `SecPlusTrainer-x.y.z.apk` from [Releases](https://github.com/Slickhoz-bit/secplus-trainer/releases/latest) and open it. Android will ask you to allow installs from your browser or file manager the first time.
 
-Once installed, it works offline. When a new version is published, the app shows an **Update** banner, then a **What's new** list after you update.
+The app works fully offline. It checks this repo's latest release when you open it, and at most once a day after that. You can also tap **Check for updates** at the bottom of the app. When a newer version is out, it downloads and installs it, and your progress is kept. The first time, Android asks you to allow Sec+ Trainer to install updates.
+
+## Web version
+
+Use it in any browser. On Android Chrome, tap ⋮ then **Install app**. On iPhone Safari, tap Share then **Add to Home Screen**. The web version also works offline and shows an **Update** banner when a new version is published.
 
 ## Releasing an update
 
 1. Make your changes in `index.html`.
 2. Bump `APP_VERSION` in `index.html`, and add an entry at the top of `CHANGES` in the same file.
-3. Set the same version in `version.json`.
-4. Commit and push to `main`. GitHub Pages redeploys within about a minute. Open copies of the app spot the new `version.json` and offer the update.
+3. Set the same version in `version.json`, and as `versionName` in `android/version.properties`. Increase `versionCode` there by 1.
+4. Write the release notes in `android/release-notes.md`. Installed apps show them in the update prompt.
+5. Commit and push to `main`. The **Build Android app** workflow builds a signed APK and publishes release `v<version>`. GitHub Pages also redeploys the web version, if Pages is turned on.
+
+### Signing key
+
+Updates only install if every APK is signed with the same key. The workflow reads the key from the repository secret `ANDROID_KEYSTORE_B64`, a base64-encoded PKCS12 file with alias `secplus` and password `secplus-trainer`. Keep a private backup of the key file. If it's lost, future versions can't update existing installs; people would have to uninstall and reinstall, which wipes their progress. Never commit the key to this repo.
 
 The service worker (`sw.js`) is registered as `sw.js?v=<version>`, so each release gets a fresh offline cache automatically.
 

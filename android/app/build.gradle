@@ -1,0 +1,38 @@
+plugins { id 'com.android.application' }
+
+def vp = new Properties()
+file('../version.properties').withInputStream { vp.load(it) }
+def ks = System.getenv('SPT_KEYSTORE')
+
+android {
+    namespace 'io.github.slickhozbit.secplustrainer'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'io.github.slickhozbit.secplustrainer'
+        minSdk 24
+        targetSdk 34
+        versionCode vp.getProperty('versionCode').trim().toInteger()
+        versionName vp.getProperty('versionName').trim()
+    }
+    signingConfigs {
+        release {
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('SPT_KEYSTORE_PASSWORD')
+                keyAlias 'secplus'
+                keyPassword System.getenv('SPT_KEYSTORE_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (ks) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
