@@ -1,6 +1,6 @@
 name: Build Android app
 
-# Builds a signed APK on every push to main that touches the app.
+# Builds a signed APK on every push to main that touches the app or this file.
 # When android/version.properties has a new versionName, it publishes a
 # GitHub Release (tag v<versionName>) with the APK attached. Installed apps
 # check that release and offer the update in-app.
