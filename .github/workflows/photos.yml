@@ -1,0 +1,40 @@
+name: Fetch photos
+
+# Downloads freely licensed photos listed in photos/sources.json from
+# Wikimedia Commons, records author + license in photos/credits.json,
+# commits them, then rebuilds the Android app so the APK bundles them.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'photos/sources.json'
+      - 'photos/fetch.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch and verify licenses
+        run: python3 photos/fetch.py
+      - name: Commit photos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add photos/
+          if git diff --cached --quiet; then echo "No photo changes"; exit 0; fi
+          git commit -m "Update photos from Wikimedia Commons"
+          git push
+      - name: Rebuild Android app with photos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run android.yml --ref main
