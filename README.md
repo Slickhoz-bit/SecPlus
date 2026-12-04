@@ -2,8 +2,8 @@
 
 A phone-first study app for the CompTIA Security+ **SY0-701** exam. It's built around three learning techniques that research supports: retrieval practice, spaced repetition and elaborative interrogation (asking why an answer is right).
 
-**Android app:** [download the latest release](https://github.com/Slickhoz-bit/secplus-trainer/releases/latest)  
-**Web version:** https://slickhoz-bit.github.io/secplus-trainer/
+**Android app:** [download the latest release](https://github.com/Slickhoz-bit/SecPlus/releases/latest)  
+**Web version:** https://slickhoz-bit.github.io/SecPlus/
 
 ## What's in it
 
@@ -18,7 +18,7 @@ Progress is stored in your browser on this device only. Questions are original p
 
 ## Android app
 
-Download the latest `SecPlusTrainer-x.y.z.apk` from [Releases](https://github.com/Slickhoz-bit/secplus-trainer/releases/latest) and open it. Android will ask you to allow installs from your browser or file manager the first time.
+Download the latest `SecPlusTrainer-x.y.z.apk` from [Releases](https://github.com/Slickhoz-bit/SecPlus/releases/latest) and open it. Android will ask you to allow installs from your browser or file manager the first time.
 
 The app works fully offline. It checks this repo's latest release when you open it, and at most once a day after that. You can also tap **Check for updates** at the bottom of the app. When a newer version is out, it downloads and installs it, and your progress is kept. The first time, Android asks you to allow Sec+ Trainer to install updates.
 

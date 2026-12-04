@@ -29,7 +29,7 @@ import java.net.URL;
  * package installer. The new APK must be signed with the same key.
  */
 class Updater {
-    static final String REPO = "Slickhoz-bit/secplus-trainer";
+    static final String REPO = "Slickhoz-bit/SecPlus";
     static final String API = "https://api.github.com/repos/" + REPO + "/releases/latest";
     static final long DAY = 24L * 60 * 60 * 1000;
 
