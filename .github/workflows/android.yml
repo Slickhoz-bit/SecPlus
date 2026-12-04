@@ -10,6 +10,9 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'deep.js'
+      - 'figs.js'
+      - 'photos/credits.json'
       - 'android/**'
       - '.github/workflows/android.yml'
   workflow_dispatch:
@@ -44,7 +47,8 @@ jobs:
       - name: Bundle the web app into the APK
         run: |
           mkdir -p android/app/src/main/assets/www
-          cp index.html icon-192.png icon-512.png manifest.webmanifest android/app/src/main/assets/www/
+          cp index.html deep.js figs.js icon-192.png icon-512.png manifest.webmanifest android/app/src/main/assets/www/
+          if [ -d photos ]; then mkdir -p android/app/src/main/assets/www/photos && cp photos/*.jpg photos/*.png photos/credits.json android/app/src/main/assets/www/photos/ 2>/dev/null || true; fi
 
       - name: Read version
         id: v

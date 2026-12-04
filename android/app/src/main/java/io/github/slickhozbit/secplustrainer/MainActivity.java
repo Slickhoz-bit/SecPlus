@@ -83,6 +83,7 @@ public class MainActivity extends Activity {
         if (p.endsWith(".js")) return "application/javascript";
         if (p.endsWith(".json") || p.endsWith(".webmanifest")) return "application/json";
         if (p.endsWith(".png")) return "image/png";
+        if (p.endsWith(".jpg") || p.endsWith(".jpeg")) return "image/jpeg";
         if (p.endsWith(".css")) return "text/css";
         if (p.endsWith(".svg")) return "image/svg+xml";
         return "application/octet-stream";

@@ -1,2 +1,3 @@
-- New goal line at 850 on the score gauge, next to the 750 pass line
-- Mock exam results tell you whether you reached your goal
+- "Go deeper" on every question, flashcard and acronym: fuller explanations, why each wrong option is wrong, and real cases or scenarios
+- 27 original diagrams and free-licensed photos of real security gear
+- New Visuals tab, plus a setting to always open in-depth answers

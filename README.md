@@ -49,3 +49,9 @@ Progress is keyed by permanent IDs, never by position in a list:
 - acronyms use `a:<ACRONYM>`
 
 Always give a new question the next unused `id`, and never reuse or renumber an existing one. If you rename a flashcard term or an acronym, history for that one item resets.
+
+## In-depth content, diagrams and photos
+
+- `deep.js`: the “Go deeper” content for every question, flashcard and acronym. It's keyed by permanent ID and includes a fuller explanation, why each wrong option is wrong, and a real case or a labeled scenario.
+- `figs.js`: 27 original SVG diagrams. They use the app's color variables, so they work in light and dark mode.
+- `photos/`: free-licensed photos from Wikimedia Commons. The **Fetch photos** workflow runs `photos/fetch.py`. It keeps a photo only if Commons lists it as public domain, CC0, CC BY or CC BY-SA, and it records the author and license in `photos/credits.json`. The app shows that credit under every photo. To change photos, edit `photos/sources.json` and push.

@@ -84,6 +84,7 @@ summary{cursor:pointer;padding:10px 0;font-weight:500}
     <button role="tab" data-t="cards" aria-selected="false">Flashcards</button>
     <button role="tab" data-t="acro" aria-selected="false">Acronyms</button>
     <button role="tab" data-t="dump" aria-selected="false">Brain dump</button>
+    <button role="tab" data-t="vis" aria-selected="false">Visuals</button>
     <button role="tab" data-t="exam" aria-selected="false">Mock exam</button>
   </div>
 
@@ -110,6 +111,8 @@ textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
   </section>
 
   <section id="dump" class="panel" hidden><div id="dbox"></div></section>
+
+  <section id="vis" class="panel" hidden><div id="vbox"></div></section>
 
   <section id="practice" class="panel" hidden>
     <div class="bar2"><select id="pf" aria-label="Question set"></select><span class="mute small" id="pcount"></span></div>
@@ -143,6 +146,7 @@ textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
   <div class="row" style="justify-content:space-between;align-items:center">
     <span class="mute small">Progress is saved in this browser only. Questions are original practice items, not real exam content.</span>
+    <label class="tog"><input type="checkbox" id="dalways"> Always open in-depth answers</label>
     <span id="rst"><button id="reset">Reset progress</button></span>
   </div>
   <p class="mute small" style="margin-top:20px">Version <span id="ver"></span> · <button id="wn" style="min-height:32px;padding:4px 10px">What's new</button> <button id="chk" hidden style="min-height:32px;padding:4px 10px">Check for updates</button></p>
@@ -151,12 +155,38 @@ textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <style>
 .upd{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;max-width:560px;margin:0 auto;box-shadow:0 8px 30px rgba(0,0,0,.25)}
 .upd[hidden],.ov[hidden]{display:none}
+#figov .dfig{cursor:default;margin:0;border:0}#figov svg{max-width:none}
 .ov{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px}
 .ov>div{background:var(--card);color:var(--ink);border-radius:16px;max-width:540px;width:100%;max-height:85vh;overflow:auto;padding:24px}
 .ov h3{margin:18px 0 4px;font-weight:500}.ov ul{margin:6px 0 0;padding-left:20px}
 </style>
+<style>
+.deep{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--card)}
+.deep>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--acct)}
+.deep[open]{padding-bottom:14px}
+.deep p{margin:8px 0}.deep ul{margin:6px 0;padding-left:20px}.deep li{margin:5px 0}
+.dh{font-weight:600;margin:14px 0 4px}
+.dcase{background:var(--soft);border-radius:10px;padding:4px 14px 6px;margin-top:12px}
+.dfig{cursor:zoom-in;margin:14px -6px 0;padding:10px 8px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.dfig svg{display:block;width:100%;max-width:520px;height:auto;margin:8px auto}
+.dfig p{margin:4px 0 0}
+.dphoto{margin:14px 0 0}.dphoto img{width:100%;max-height:360px;object-fit:cover;border-radius:12px;display:block;background:var(--soft)}
+.dphoto figcaption{font-size:13px;margin-top:6px;line-height:1.45}.dphoto a{color:inherit}
+.vis{border-top:1px solid var(--line)}.vis:first-of-type{border-top:0}
+.vis>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:500;padding:6px 0}
+.deep>summary::-webkit-details-marker,.vis>summary::-webkit-details-marker{display:none}
+.deep>summary,.vis>summary{list-style:none;gap:10px}
+.deep>summary::before,.vis>summary::before{content:'+';flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor;font-weight:600;line-height:1}
+.deep[open]>summary::before,.vis[open]>summary::before{content:'–'}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.tog{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;cursor:pointer}
+.tog input{width:22px;height:22px;accent-color:var(--acc)}
+</style>
 <div class="upd" id="upd" role="status" hidden><span id="updtxt">A new version is available.</span><span style="display:flex;gap:8px;flex:none"><button id="updlater" style="background:transparent;color:inherit;border-color:transparent">Later</button><button class="go" id="updgo">Update</button></span></div>
+<div class="ov" id="figov" hidden role="dialog" aria-modal="true" aria-label="Diagram"><div style="max-width:900px"><div id="figbody"></div><div class="row"><button class="go" id="figclose">Close</button></div></div></div>
 <div class="ov" id="wnov" hidden role="dialog" aria-modal="true" aria-labelledby="wnh"><div><h2 id="wnh" style="font-size:28px">What's new</h2><div id="wnbody"></div><div class="row"><button class="go" id="wnclose">Got it</button></div></div></div>
+<script src="figs.js"></script>
+<script src="deep.js"></script>
 <script>
 {
 const D=[{n:'General Security Concepts',w:12},{n:'Threats, Vulnerabilities & Mitigations',w:22},{n:'Security Architecture',w:18},{n:'Security Operations',w:28},{n:'Program Management & Oversight',w:20}];
@@ -588,8 +618,40 @@ function renderTop(){
   const n=dueList().length;$('ttoday').textContent=n?`Today (${n})`:'Today';
 }
 
+// In-depth content, diagrams and photos
+const DEEP=window.DEEP||{},FIGS=window.FIGS||{};let PHOTOS={};
+let deepAlways=false;try{deepAlways=localStorage.getItem('sp-deep')==='1'}catch(e){}
+const para=t=>{const out=[];let ul=[];String(t).split('\n').forEach(l=>{if(/^• /.test(l))ul.push(`<li>${esc(l.slice(2))}</li>`);else{if(ul.length){out.push(`<ul>${ul.join('')}</ul>`);ul=[]}if(l.trim())out.push(`<p>${esc(l)}</p>`)}});if(ul.length)out.push(`<ul>${ul.join('')}</ul>`);return out.join('')};
+let figN=0;
+const figHTML=id=>{const f=FIGS[id];if(!f)return'';const n=++figN;const svg=f.s.replace(/(id="|url\(#)(f\d+[ham])/g,(m,a,b)=>a+b+'_'+n);return`<figure class="dfig" data-fig="${esc(id)}" tabindex="0" role="button" aria-label="Enlarge diagram: ${esc(f.t)}"><figcaption><strong>${esc(f.t)}</strong></figcaption>${svg}<p class="mute small">${esc(f.c)} Tap to enlarge.</p></figure>`};
+const photoHTML=id=>{const p=PHOTOS[id];if(!p||!/^photos\/[\w-]+\.(jpg|png)$/.test(p.src))return'';const link=/^https:\/\/commons\.wikimedia\.org\//.test(p.page||'')?p.page:'https://commons.wikimedia.org/';return`<figure class="dphoto"><img src="${esc(p.src)}" alt="${esc(p.cap)}" loading="lazy"><figcaption>${esc(p.cap)} <span class="mute">Photo: ${esc(p.author)}, ${esc(p.license)}, via <a href="${esc(link)}" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure>`};
+document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'){const f=t.closest('.dphoto');if(f)f.remove()}},true);
+const dkey=k=>{const i=+k.slice(1);return k[0]==='q'?Q[i].id:k[0]==='c'?'c:'+C[i][1]:'a:'+A[i][0]};
+function deepHTML(k,open){
+  const d=DEEP[dkey(k)];if(!d)return'';const i=+k.slice(1);let h='';
+  if(d.x)h+=`<div>${para(d.x)}</div>`;
+  if(d.w&&k[0]==='q')h+=`<div class="dh">Why the other options are wrong</div><ul>${d.w.map((w,j)=>w?`<li><strong>${esc(Q[i].o[j])}:</strong> ${esc(w)}</li>`:'').join('')}</ul>`;
+  if(d.c){const m=d.c.match(/^(Real case|Scenario|Example):\s*/);let body=m?d.c.slice(m[0].length):d.c;body=body.charAt(0).toUpperCase()+body.slice(1);h+=`<div class="dcase"><div class="dh">${m?esc(m[1]):'Example'}</div>${para(body)}</div>`}
+  (d.f||[]).forEach(f=>h+=figHTML(f));(d.p||[]).forEach(p=>h+=photoHTML(p));
+  const what=k[0]==='q'?'explanation + case':k[0]==='c'?'details + example':'example';
+  return`<details class="deep"${open||deepAlways?' open':''}><summary><span>Go deeper <span class="mute small" style="font-weight:400">· ${what}</span></span></summary>${h}</details>`;
+}
+function drawVisuals(){
+  const figs=Object.keys(FIGS),ph=Object.keys(PHOTOS);
+  $('vbox').innerHTML=`<h2 style="font-size:28px">Visuals</h2><p class="mute">${figs.length} diagrams${ph.length?` and ${ph.length} photos`:''}. They also appear under “Go deeper” with the related questions and cards.</p>
+  <div class="dh">Diagrams</div>${figs.map(id=>`<details class="vis"><summary>${esc(FIGS[id].t)}</summary>${figHTML(id)}</details>`).join('')}
+  ${ph.length?`<div class="dh" style="margin-top:24px">Photos</div><div class="vgrid">${ph.map(photoHTML).join('')}</div>`:'<p class="mute small" style="margin-top:20px">Photos appear here in the Android app and the web version.</p>'}`;
+}
+try{fetch('photos/credits.json').then(r=>r.ok?r.json():{}).then(j=>{if(j&&typeof j==='object'){PHOTOS=j;drawVisuals()}}).catch(()=>{})}catch(e){}
+document.addEventListener('click',e=>{const f=e.target.closest('.dfig');if(!f||f.closest('#figov'))return;$('figbody').innerHTML=figHTML(f.dataset.fig).replace(' Tap to enlarge.','');$('figov').hidden=false;$('figclose').focus()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('dfig'))e.target.click();if(e.key==='Escape')$('figov').hidden=true});
+$('figclose').onclick=()=>{$('figov').hidden=true};
+$('figov').addEventListener('click',e=>{if(e.target.id==='figov')$('figov').hidden=true});
+$('dalways').checked=deepAlways;
+$('dalways').addEventListener('change',e=>{deepAlways=e.target.checked;try{localStorage.setItem('sp-deep',deepAlways?'1':'0')}catch(err){}document.querySelectorAll('details.deep').forEach(d=>d.open=deepAlways)});
+
 // Tabs
-const TABS=['today','practice','cards','acro','dump','exam'];
+const TABS=['today','practice','cards','acro','dump','vis','exam'];
 const tabs=[...document.querySelectorAll('[role=tab]')];
 function showTab(t){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));TABS.forEach(id=>$(id).hidden=id!==t);if(t==='today'&&!sess)todayHome()}
 tabs.forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.t);try{history.replaceState(null,'','#'+b.dataset.t)}catch(e){}}));
@@ -602,7 +664,7 @@ function answerQ(root,i,o,ctx,nextLabel){
   let sched;if(ok&&ctx!=='t'&&!S.r['q'+i]){rec(i,true);save();renderTop();sched='Not added to your review schedule.'}else sched=`Next review ${when(grade('q'+i,ok))}.`;
   $(ctx+'fb').innerHTML=`<div class="fb"><strong style="color:var(--${ok?'ok':'bad'})">${ok?'Correct.':'Not quite.'}</strong> The answer is <strong>${esc(q.o[q.a])}</strong>. ${sched}</div>
   <div class="why" id="${ctx}why"><label class="lbl" for="${ctx}ta" style="margin-top:0">Before reading the explanation: why is that the answer, and when would a different option be right? <span class="mute">(optional)</span></label><textarea id="${ctx}ta" placeholder="Explain it in your own words…"></textarea><div class="row"><button id="${ctx}show" class="go">Show explanation</button></div></div>`;
-  $(ctx+'show').onclick=()=>{$(ctx+'why').insertAdjacentHTML('beforeend',`<div class="fb"><strong>Explanation.</strong> ${esc(q.e)}</div><div class="row"><button class="go" id="${ctx}next">${nextLabel}</button></div>`);$(ctx+'show').remove();$(ctx+'next').focus()};
+  $(ctx+'show').onclick=()=>{$(ctx+'why').insertAdjacentHTML('beforeend',`<div class="fb"><strong>Explanation.</strong> ${esc(q.e)}</div>${deepHTML('q'+i)}<div class="row"><button class="go" id="${ctx}next">${nextLabel}</button></div>`);$(ctx+'show').remove();$(ctx+'next').focus()};
   $(ctx+'show').focus({preventScroll:true});
 }
 
@@ -634,7 +696,7 @@ $('tbox').addEventListener('click',e=>{
   if(t.id==='tquit'){todayHome();return}
   if(t.classList.contains('opt')&&!t.disabled){const ok=+t.dataset.o===Q[+k.slice(1)].a;if(ok&&sess.i<sess.n)sess.ok++;if(!ok)requeue(k);answerQ($('tbox'),+k.slice(1),+t.dataset.o,'t','Next');return}
   if(t.id==='tnext'||t.id==='tnext2'){sess.i++;drawSess();return}
-  if(t.id==='treveal'){const c=item(k);t.remove();$('tans').innerHTML=`<div class="fb">${esc(c.d)}</div><div class="lbl">Compare with what you recalled. Did you get it?</div><div class="grade"><button data-g="0">Missed it</button><button class="go" data-g="1">Got it</button></div>`;return}
+  if(t.id==='treveal'){const c=item(k);t.remove();$('tans').innerHTML=`<div class="fb">${esc(c.d)}</div>${deepHTML(k)}<div class="lbl">Compare with what you recalled. Did you get it?</div><div class="grade"><button data-g="0">Missed it</button><button class="go" data-g="1">Got it</button></div>`;return}
   if(t.dataset.g){const ok=t.dataset.g==='1';if(ok&&sess.i<sess.n)sess.ok++;if(!ok)requeue(k);const d=sess.i<sess.n?grade(k,ok):null;$('tans').innerHTML=`<div class="fb">${d===null?'Repeat attempt; schedule unchanged.':`Next review ${when(d)}.`}${!ok&&sess.i<sess.n?' It will come up again at the end of this session.':''}</div><div class="row"><button class="go" id="tnext2">Next</button></div>`;$('tnext2').focus()}
 });
 
@@ -667,7 +729,7 @@ function drawCard(){
   if(!deck.length){$('cbox').innerHTML=`<div class="fc"><div><div class="t">All caught up</div><p class="mute">No cards in this set are still being learned.</p></div></div>`;$('ccount').textContent=`${solid} of ${C.length} past the 3-day stage`;return}
   if(ci>=deck.length)ci=0;
   const i=deck[ci],c=C[i],r=S.r['c'+i];
-  $('cbox').innerHTML=`<button class="fc${flip?' back':''}" id="fcard" aria-label="Flip card">${flip?`<div><div class="qd">${esc(c[1])}</div><div class="d">${esc(c[2])}</div></div>`:`<div><div class="qd">Domain ${c[0]+1}</div><div class="t">${esc(c[1])}</div><div class="mute small">${r?`Review ${r.due<=today()?'due now':'on '+esc(r.due)}`:'New'}</div></div>`}</button>`;
+  $('cbox').innerHTML=`<button class="fc${flip?' back':''}" id="fcard" aria-label="Flip card">${flip?`<div><div class="qd">${esc(c[1])}</div><div class="d">${esc(c[2])}</div></div>`:`<div><div class="qd">Domain ${c[0]+1}</div><div class="t">${esc(c[1])}</div><div class="mute small">${r?`Review ${r.due<=today()?'due now':'on '+esc(r.due)}`:'New'}</div></div>`}</button>${flip?deepHTML('c'+i):''}`;
   $('cgot').disabled=$('cmiss').disabled=!flip;
   $('ccount').textContent=`Card ${ci+1} of ${deck.length} · ${solid} of ${C.length} past the 3-day stage`;
 }
@@ -707,7 +769,7 @@ function nextA(){
 }
 function aResult(ok,typed){
   adone=true;const a=A[ai],k='a'+ai;aprev=S.r[k]?{...S.r[k]}:null;const d=grade(k,ok);
-  $('afb').innerHTML=`<div class="fb"><strong style="color:var(--${ok?'ok':'bad'})">${ok?'Correct.':'Not quite.'}</strong> <strong>${esc(a[0])}</strong> = ${esc(a[1])}. <span class="mute">${esc(a[2])}.</span> Next review ${when(d)}.</div><div class="row">${!ok&&typed?'<button id="aover">I was right, count it</button>':''}<button class="go" id="anext">Next acronym</button></div>`;
+  $('afb').innerHTML=`<div class="fb"><strong style="color:var(--${ok?'ok':'bad'})">${ok?'Correct.':'Not quite.'}</strong> <strong>${esc(a[0])}</strong> = ${esc(a[1])}. <span class="mute">${esc(a[2])}.</span> Next review ${when(d)}.</div>${deepHTML('a'+ai)}<div class="row">${!ok&&typed?'<button id="aover">I was right, count it</button>':''}<button class="go" id="anext">Next acronym</button></div>`;
   $('anext').focus();
 }
 $('abox').addEventListener('submit',e=>{e.preventDefault();if(adone)return;const v=$('ain').value;aResult(typedOk(v,A[ai][1],A[ai][0]),v.trim()!=='')});
@@ -791,7 +853,7 @@ function finish(){
   $('ebox').innerHTML=`<div class="mute">Mock exam result</div><div class="res" style="color:var(--${sc>=750?'ok':'bad'})">${sc}</div><p>${sc>=850?'At or above your 850 goal on this rough scale.':sc>=750?'Above 750, short of your 850 goal, on this rough scale.':'Below 750 on this rough scale.'} ${ok} of ${e.ids.length} correct, weighted by domain. Questions you've practised before make this read high. Wrong and unanswered questions are due for review tomorrow.</p>
   <div class="doms" style="margin:18px 0">${per.map((p,d)=>`<div class="dom"><span>${d+1}. ${esc(D[d].n)}</span><div class="bar"><i style="width:${p.ok/p.tot*100}%"></i></div><span class="num">${p.ok}/${p.tot}</span></div>`).join('')}</div>
   <div class="row"><button class="go" id="eagain">Take it again</button></div>
-  ${wrong.length?`<h2 style="font-size:24px;margin-top:28px">Review your misses</h2>`+wrong.map(i=>{const q=Q[i];return`<div class="rv"><div class="qd">Domain ${q.d+1}</div><strong>${esc(q.q)}</strong><div class="small" style="margin-top:6px">${i in e.ans?`Your answer: <span style="color:var(--bad)">${esc(q.o[e.ans[i]])}</span><br>`:'Not answered<br>'}Correct: <span style="color:var(--ok)">${esc(q.o[q.a])}</span></div><p class="mute small" style="margin:6px 0 0">${esc(q.e)}</p></div>`}).join(''):''}`;
+  ${wrong.length?`<h2 style="font-size:24px;margin-top:28px">Review your misses</h2>`+wrong.map(i=>{const q=Q[i];return`<div class="rv"><div class="qd">Domain ${q.d+1}</div><strong>${esc(q.q)}</strong><div class="small" style="margin-top:6px">${i in e.ans?`Your answer: <span style="color:var(--bad)">${esc(q.o[e.ans[i]])}</span><br>`:'Not answered<br>'}Correct: <span style="color:var(--ok)">${esc(q.o[q.a])}</span></div><p class="mute small" style="margin:6px 0 0">${esc(q.e)}</p>${deepHTML('q'+i)}</div>`}).join(''):''}`;
   $('eagain').onclick=startExam;
 }
 
@@ -803,9 +865,10 @@ $('rst').addEventListener('click',e=>{
 });
 
 // ---- Versioning and in-app updates ----
-const APP_VERSION='1.5.1';
+const APP_VERSION='1.6.0';
 const IN_APP=!!window.SPTAndroid&&/SecPlusTrainerAndroid/.test(navigator.userAgent);
 const CHANGES=[
+['1.6.0','Dec 4, 2026',['“Go deeper” on every question, flashcard and acronym: a fuller explanation, why each wrong option is wrong, and a real case or scenario','27 original diagrams (PKI, Zero Trust, TLS, incident response, risk math and more)','Free-licensed photos of real security gear, credited to their photographers','New Visuals tab to browse all diagrams and photos','Setting to always open the in-depth answers']],
 ['1.5.1','Dec 4, 2026',['Goal line at 850 on the score gauge, next to the 750 pass line','Mock exam results tell you whether you reached your goal']],
 ['1.5.0','Dec 4, 2026',['Android app: install it like any app, study fully offline','Built-in updates: the app checks for new versions and installs them for you, keeping your progress']],
 ['1.4.0','Dec 4, 2026',['Install it on your phone\'s home screen and study offline','In-app update notices, plus this What\'s new list','Progress is saved with permanent IDs, so adding questions later never mixes up your history','Answer options rebalanced so the longest option is rarely the right one']],
@@ -840,7 +903,7 @@ $('updgo').onclick=async()=>{$('updgo').disabled=true;$('updtxt').textContent='U
 setTimeout(checkUpdate,2000);setInterval(checkUpdate,30*60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
 if(matchMedia('(max-width:600px)').matches)$('ddet').open=false;
-renderTop();nextQ();buildDeck(false);nextA();dumpHome();todayHome();examIntro();
+renderTop();nextQ();buildDeck(false);nextA();dumpHome();drawVisuals();todayHome();examIntro();
 let lastDay=today();setInterval(()=>{if(today()!==lastDay){lastDay=today();renderTop();if(!sess&&!$('today').hidden)todayHome()}},60000);
 const h0=location.hash.slice(1);if(TABS.includes(h0)&&!ex)showTab(h0);
 }
