@@ -10,7 +10,7 @@
 <style>
 /* VOICE: calm, exact study instrument
    IDEA: a test-bench gauge reading your exam readiness on the 100-900 scale
-   PICTURE: long horizontal score scale with pass line at 750 and an orange pointer
+   PICTURE: long horizontal score scale with pass line at 750, goal line at 850 and an orange pointer
    COLOUR+TYPE: aluminium, black, orange pointer; Geist 500 + Geist
    LAYOUT: gauge on top, domain meters, then the working study panel */
 :root{--bg:#e9eaec;--ink:#111;--mute:#5d6168;--card:#fff;--line:#cfd2d6;--acc:#ff4f00;--acct:#b93800;--ok:#0f7a3d;--bad:#c42121;--soft:#f3f4f5}
@@ -33,12 +33,14 @@ select{font:16px Geist,system-ui,sans-serif;min-height:44px;border-radius:10px;b
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 h1{font-size:clamp(32px,5vw,48px)}
 .read{font-size:clamp(40px,8vw,72px);font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
-.scale{position:relative;height:64px;margin:36px 0 6px;border-bottom:2px solid var(--ink)}
+.scale{position:relative;height:64px;margin:60px 0 6px;border-bottom:2px solid var(--ink)}
 .tick{position:absolute;bottom:0;width:1px;background:var(--ink);height:12px}
 .tick.maj{height:22px}
 .tl{position:absolute;top:100%;transform:translateX(-50%);font-size:13px;color:var(--mute);margin-top:6px;font-variant-numeric:tabular-nums}
 .pass{position:absolute;top:0;bottom:0;width:2px;background:var(--ok)}
 .pass span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--ok);white-space:nowrap;font-weight:600}
+.goal{position:absolute;top:-24px;bottom:0;width:2px;transform:translateX(-1px);background:repeating-linear-gradient(var(--ink) 0 5px,transparent 5px 9px)}
+.goal span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--ink);white-space:nowrap;font-weight:600}
 .ptr{position:absolute;bottom:-2px;width:4px;height:58px;background:var(--acc);transform:translateX(-50%);transition:left .6s cubic-bezier(.3,1.4,.5,1);border-radius:2px}
 .ptr::after{content:"";position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);border:7px solid transparent;border-bottom-color:var(--acc);border-top:0}
 .doms{display:grid;gap:8px}
@@ -570,7 +572,7 @@ const when=n=>n===1?'tomorrow':`in ${n} days`;
 const scaleEl=$('scale');
 let sh='';
 for(let v=100;v<=900;v+=50){const p=(v-100)/8;sh+=`<div class="tick${v%200===100?' maj':''}" style="left:${p}%"></div>`;if(v%200===100)sh+=`<div class="tl" style="left:${p}%">${v}</div>`}
-sh+=`<div class="pass" style="left:${650/8}%"><span>Pass 750</span></div><div class="ptr" id="ptr" style="left:0%"></div>`;
+sh+=`<div class="pass" style="left:${650/8}%"><span>Pass 750</span></div><div class="goal" style="left:${750/8}%"><span>Goal 850</span></div><div class="ptr" id="ptr" style="left:0%"></div>`;
 scaleEl.innerHTML=sh;
 
 function domStats(){return D.map((x,i)=>{const ids=Q.map((_,j)=>j).filter(j=>Q[j].d===i);const ans=ids.filter(j=>j in S.q);const ok=ans.filter(j=>S.q[j]===1).length;return{tot:ids.length,ans:ans.length,ok}})}
@@ -786,7 +788,7 @@ function finish(){
   per.forEach((p,d)=>w+=D[d].w/100*(p.tot?p.ok/p.tot:0));
   const sc=Math.round(100+800*w),ok=per.reduce((a,p)=>a+p.ok,0);S.m={sc,d:today(),ok,n:e.ids.length};save();renderTop();
   const wrong=e.ids.filter(i=>e.ans[i]!==Q[i].a);
-  $('ebox').innerHTML=`<div class="mute">Mock exam result</div><div class="res" style="color:var(--${sc>=750?'ok':'bad'})">${sc}</div><p>${sc>=750?'Above 750 on this rough scale.':'Below 750 on this rough scale.'} ${ok} of ${e.ids.length} correct, weighted by domain. Questions you've practised before make this read high. Wrong and unanswered questions are due for review tomorrow.</p>
+  $('ebox').innerHTML=`<div class="mute">Mock exam result</div><div class="res" style="color:var(--${sc>=750?'ok':'bad'})">${sc}</div><p>${sc>=850?'At or above your 850 goal on this rough scale.':sc>=750?'Above 750, short of your 850 goal, on this rough scale.':'Below 750 on this rough scale.'} ${ok} of ${e.ids.length} correct, weighted by domain. Questions you've practised before make this read high. Wrong and unanswered questions are due for review tomorrow.</p>
   <div class="doms" style="margin:18px 0">${per.map((p,d)=>`<div class="dom"><span>${d+1}. ${esc(D[d].n)}</span><div class="bar"><i style="width:${p.ok/p.tot*100}%"></i></div><span class="num">${p.ok}/${p.tot}</span></div>`).join('')}</div>
   <div class="row"><button class="go" id="eagain">Take it again</button></div>
   ${wrong.length?`<h2 style="font-size:24px;margin-top:28px">Review your misses</h2>`+wrong.map(i=>{const q=Q[i];return`<div class="rv"><div class="qd">Domain ${q.d+1}</div><strong>${esc(q.q)}</strong><div class="small" style="margin-top:6px">${i in e.ans?`Your answer: <span style="color:var(--bad)">${esc(q.o[e.ans[i]])}</span><br>`:'Not answered<br>'}Correct: <span style="color:var(--ok)">${esc(q.o[q.a])}</span></div><p class="mute small" style="margin:6px 0 0">${esc(q.e)}</p></div>`}).join(''):''}`;
@@ -801,9 +803,10 @@ $('rst').addEventListener('click',e=>{
 });
 
 // ---- Versioning and in-app updates ----
-const APP_VERSION='1.5.0';
+const APP_VERSION='1.5.1';
 const IN_APP=!!window.SPTAndroid&&/SecPlusTrainerAndroid/.test(navigator.userAgent);
 const CHANGES=[
+['1.5.1','Dec 4, 2026',['Goal line at 850 on the score gauge, next to the 750 pass line','Mock exam results tell you whether you reached your goal']],
 ['1.5.0','Dec 4, 2026',['Android app: install it like any app, study fully offline','Built-in updates: the app checks for new versions and installs them for you, keeping your progress']],
 ['1.4.0','Dec 4, 2026',['Install it on your phone\'s home screen and study offline','In-app update notices, plus this What\'s new list','Progress is saved with permanent IDs, so adding questions later never mixes up your history','Answer options rebalanced so the longest option is rarely the right one']],
 ['1.3.0','Dec 4, 2026',['Headline score now counts only your first answer to each question, so repeats can\'t inflate it','Latest mock exam score shown under the gauge']],

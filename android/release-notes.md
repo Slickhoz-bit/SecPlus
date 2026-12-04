@@ -1,3 +1,2 @@
-- Android app: install it like any app and study fully offline
-- Built-in updates: the app checks for new versions and installs them for you, keeping your progress
-- 133 questions, 72 flashcards, 135 acronyms, daily spaced review and a 90-question mock exam
+- New goal line at 850 on the score gauge, next to the 750 pass line
+- Mock exam results tell you whether you reached your goal
