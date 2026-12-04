@@ -1,0 +1,173 @@
+{
+ "bollards": {
+  "file": "File:Capitol Bollards (24226809106).jpg",
+  "author": "USCapitol",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:Capitol_Bollards_(24226809106).jpg",
+  "src": "photos/bollards.jpg",
+  "cap": "Security bollards: a physical, preventive control that stops vehicles."
+ },
+ "cctv": {
+  "file": "File:Dome CCTV cameras.JPG",
+  "author": "KRoock74",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dome_CCTV_cameras.JPG",
+  "src": "photos/cctv.jpg",
+  "cap": "CCTV cameras: physical controls that detect (record) and deter."
+ },
+ "fidokey": {
+  "file": "File:YubiKey.jpg",
+  "author": "Warfieldian",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:YubiKey.jpg",
+  "src": "photos/fidokey.jpg",
+  "cap": "A hardware security key (FIDO2/U2F): something you have, and phishing-resistant."
+ },
+ "tpm": {
+  "file": "File:TPM Asus.jpg",
+  "author": "FxJ",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "page": "https://commons.wikimedia.org/wiki/File:TPM_Asus.jpg",
+  "src": "photos/tpm.jpg",
+  "cap": "A Trusted Platform Module on a motherboard: it stores keys and measures the boot process."
+ },
+ "hsm": {
+  "file": "File:NCipher nShield F3 Hardware Security Module.jpg",
+  "author": "Alexander Klink",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:NCipher_nShield_F3_Hardware_Security_Module.jpg",
+  "src": "photos/hsm.jpg",
+  "cap": "A hardware security module card: tamper-resistant key storage for servers and CAs."
+ },
+ "scada": {
+  "file": "File:Control room of the Metropolitan Area Outer Underground Discharge Channel - 2008 (cropped).jpg",
+  "author": "Nesnad",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Control_room_of_the_Metropolitan_Area_Outer_Underground_Discharge_Channel_-_2008_(cropped).jpg",
+  "src": "photos/scada.jpg",
+  "cap": "An industrial control room: SCADA systems monitor and control physical processes."
+ },
+ "plc": {
+  "file": "File:S71500.JPG",
+  "author": "Palatinatian",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:S71500.JPG",
+  "src": "photos/plc.jpg",
+  "cap": "A programmable logic controller (PLC): the computer that runs machines in ICS environments."
+ },
+ "tape": {
+  "file": "File:LTO2-cart-purple.jpg",
+  "author": "Austinmurphy at English Wikipedia (Original text: Austin Murphy (talk))",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:LTO2-cart-purple.jpg",
+  "src": "photos/tape.jpg",
+  "cap": "An LTO backup tape: removable media that can be stored offline (air-gapped)."
+ },
+ "writeblocker": {
+  "file": "File:Tableau Forensic USB 3.0 Bridge - Hard Drive Write Blocker (31866290746).jpg",
+  "author": "Tony Webster from Minneapolis, Minnesota, United States",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tableau_Forensic_USB_3.0_Bridge_-_Hard_Drive_Write_Blocker_(31866290746).jpg",
+  "src": "photos/writeblocker.jpg",
+  "cap": "A forensic write blocker: lets investigators read a drive without changing it."
+ },
+ "smartcard": {
+  "file": "File:ImgSmartCards.JPG",
+  "author": "Diego.souto",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:ImgSmartCards.JPG",
+  "src": "photos/smartcard.jpg",
+  "cap": "Smart cards: the chip securely stores certificates and keys (something you have)."
+ },
+ "mantrap": {
+  "file": "File:Turnstile gate at Navy Operational Support Center Tallahassee.jpg",
+  "author": "The Bushranger",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Turnstile_gate_at_Navy_Operational_Support_Center_Tallahassee.jpg",
+  "src": "photos/mantrap.jpg",
+  "cap": "A full-height turnstile: stops tailgating by letting one person through at a time."
+ },
+ "badge": {
+  "file": "File:Electronic access control (BSL3 Lab) using magnetic swipe card.jpg",
+  "author": "Ca.garcia.s",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Electronic_access_control_(BSL3_Lab)_using_magnetic_swipe_card.jpg",
+  "src": "photos/badge.jpg",
+  "cap": "A badge reader on a secured lab door: electronic physical access control."
+ },
+ "ap": {
+  "file": "File:Cisco Aironet 1131AG - Close.jpg",
+  "author": "Xosema",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cisco_Aironet_1131AG_-_Close.jpg",
+  "src": "photos/ap.jpg",
+  "cap": "An enterprise wireless access point: protect it with WPA3-Enterprise and 802.1X."
+ },
+ "ups": {
+  "file": "File:UPS Power Management Module, racks with network cabling in NERSC data center.jpg",
+  "author": "Derrick Coetzee from Berkeley, CA, USA",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:UPS_Power_Management_Module,_racks_with_network_cabling_in_NERSC_data_center.jpg",
+  "src": "photos/ups.jpg",
+  "cap": "An uninterruptible power supply (UPS): battery power that bridges outages."
+ },
+ "generator": {
+  "file": "File:Power generator of a hospital data center.jpg",
+  "author": "Mikael Häggström",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Power_generator_of_a_hospital_data_center.jpg",
+  "src": "photos/generator.jpg",
+  "cap": "A standby diesel generator: long-running backup power for a data center."
+ },
+ "firewall": {
+  "file": "File:Firewall-X400.png",
+  "author": "Cuda-mwolfe",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Firewall-X400.png",
+  "src": "photos/firewall.jpg",
+  "cap": "A network firewall appliance: it filters traffic between network zones."
+ },
+ "switch": {
+  "file": "File:DE-CIX GERMANY - Switch Rack (6218137120).jpg",
+  "author": "Stefan Funke from Frankfurt, Germany",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:DE-CIX_GERMANY_-_Switch_Rack_(6218137120).jpg",
+  "src": "photos/switch.jpg",
+  "cap": "A network switch: VLANs and port security segment traffic here."
+ },
+ "iot": {
+  "file": "File:Overview of Netatmo Thermostat in Michle, Prague.jpg",
+  "author": "Jiří Sedláček",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Overview_of_Netatmo_Thermostat_in_Michle,_Prague.jpg",
+  "src": "photos/iot.jpg",
+  "cap": "A smart home device: IoT gear often ships with weak default settings."
+ },
+ "fingerprint": {
+  "file": "File:Fingerprint reader 2.jpg",
+  "author": "Flanoz",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Fingerprint_reader_2.jpg",
+  "src": "photos/fingerprint.jpg",
+  "cap": "A fingerprint reader: biometrics are something you are."
+ }
+}
